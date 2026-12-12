@@ -5,12 +5,14 @@
   .surface { fill: #ffffff; }
   .t1 { fill: #191919; } .t2 { fill: #666666; }
   .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
-  .s1 { fill: #257de0; } .s2 { fill: #f47230; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
   @media (prefers-color-scheme: dark) {
     .surface { fill: #191919; }
     .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
     .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
-    .s1 { fill: #338ced; } .s2 { fill: #e76624; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
   }
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 </style>

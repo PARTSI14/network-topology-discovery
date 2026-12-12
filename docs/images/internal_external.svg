@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 480" width="734" height="480" role="img" aria-labelledby="title desc">
+<title id="title">Where each host&#x27;s connections go</title>
+<desc id="desc">DC · 192.168.10.3: Internal host 12,147, Internet 10, Broadcast / multicast 22; MAC · 192.168.10.25: Internal host 1,716, Internet 5,832, Broadcast / multicast 39; Ubuntu16-64 · 192.168.10.12: Internal host 2,657, Internet 3,874, Broadcast / multicast 7; Win81 · 192.168.10.5: Internal host 2,351, Internet 3,877, Broadcast / multicast 31; Win7Pro · 192.168.10.9: Internal host 3,759, Internet 2,000, Broadcast / multicast 0; UbuntuServer · 192.168.10.51: Internal host 2,158, Internet 2,296, Broadcast / multicast 1; Win10-32 · 192.168.10.14: Internal host 2,769, Internet 1,507, Broadcast / multicast 3; Ubuntu14-32 · 192.168.10.19: Internal host 1,840, Internet 1,696, Broadcast / multicast 20; Ubuntu16-32 · 192.168.10.16: Internal host 1,506, Internet 1,280, Broadcast / multicast 18; WinVista · 192.168.10.8: Internal host 1,716, Internet 990, Broadcast / multicast 0; Win10-64 · 192.168.10.15: Internal host 1,424, Internet 686, Broadcast / multicast 2; Ubuntu14-64 · 192.168.10.17: Internal host 411, Internet 877, Broadcast / multicast 19; WebServer · 192.168.10.50: Internal host 359, Internet 107, Broadcast / multicast 36</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .t1 { fill: #191919; } .t2 { fill: #666666; }
+  .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
+    .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<rect class="surface" x="0" y="0" width="734" height="480" rx="8"/>
+<text class="t1" x="16" y="28" font-size="16" font-weight="600">Where each host&#x27;s connections go</text>
+<text class="t2" x="16" y="48" font-size="12.5">Phase 5. Connections initiated by each internal host, by destination</text>
+<rect class="s1" x="16" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="31" y="67" font-size="12">Internal host</text>
+<rect class="s2" x="144" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="159" y="67" font-size="12">Internet</text>
+<rect class="s3" x="237" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="252" y="67" font-size="12">Broadcast / multicast</text>
+<line class="grid" x1="190.0" y1="76" x2="190.0" y2="444" stroke-width="1"/>
+<text class="t2" x="190.0" y="460" font-size="11" text-anchor="middle">0k</text>
+<line class="grid" x1="276.0" y1="76" x2="276.0" y2="444" stroke-width="1"/>
+<text class="t2" x="276.0" y="460" font-size="11" text-anchor="middle">2.5k</text>
+<line class="grid" x1="362.0" y1="76" x2="362.0" y2="444" stroke-width="1"/>
+<text class="t2" x="362.0" y="460" font-size="11" text-anchor="middle">5k</text>
+<line class="grid" x1="448.0" y1="76" x2="448.0" y2="444" stroke-width="1"/>
+<text class="t2" x="448.0" y="460" font-size="11" text-anchor="middle">7.5k</text>
+<line class="grid" x1="534.0" y1="76" x2="534.0" y2="444" stroke-width="1"/>
+<text class="t2" x="534.0" y="460" font-size="11" text-anchor="middle">10k</text>
+<line class="grid" x1="620.0" y1="76" x2="620.0" y2="444" stroke-width="1"/>
+<text class="t2" x="620.0" y="460" font-size="11" text-anchor="middle">12.5k</text>
+<line class="axis" x1="190" y1="76" x2="190" y2="444" stroke-width="1"/>
+<text class="t1" x="178" y="95.5" font-size="12" text-anchor="end">DC · 192.168.10.3</text>
+<path class="s1" d="M190.0,82.0 H603.9 Q607.9,82.0 607.9,86.0 V96.0 Q607.9,100.0 603.9,100.0 H190.0 Z"><title>DC · 192.168.10.3 · Internal host: 12,147</title></path>
+<text class="t1" x="615.0" y="95.0" font-size="11.5">0% Internet</text>
+<text class="t1" x="178" y="123.5" font-size="12" text-anchor="end">MAC · 192.168.10.25</text>
+<rect class="s1" x="190.0" y="110" width="57.0" height="18"><title>MAC · 192.168.10.25 · Internal host: 1,716</title></rect>
+<rect class="s2" x="249.0" y="110" width="198.6" height="18"><title>MAC · 192.168.10.25 · Internet: 5,832</title></rect>
+<path class="s3" d="M449.7,110.0 H449.7 Q451.0,110.0 451.0,111.3 V126.7 Q451.0,128.0 449.7,128.0 H449.7 Z"><title>MAC · 192.168.10.25 · Broadcast / multicast: 39</title></path>
+<text class="t1" x="457.0" y="123.0" font-size="11.5">77% Internet</text>
+<text class="t1" x="178" y="151.5" font-size="12" text-anchor="end">Ubuntu16-64 · 192.168.10.12</text>
+<rect class="s1" x="190.0" y="138" width="89.4" height="18"><title>Ubuntu16-64 · 192.168.10.12 · Internal host: 2,657</title></rect>
+<path class="s2" d="M281.4,138.0 H410.7 Q414.7,138.0 414.7,142.0 V152.0 Q414.7,156.0 410.7,156.0 H281.4 Z"><title>Ubuntu16-64 · 192.168.10.12 · Internet: 3,874</title></path>
+<text class="t1" x="420.9" y="151.0" font-size="11.5">59% Internet</text>
+<text class="t1" x="178" y="179.5" font-size="12" text-anchor="end">Win81 · 192.168.10.5</text>
+<rect class="s1" x="190.0" y="166" width="78.9" height="18"><title>Win81 · 192.168.10.5 · Internal host: 2,351</title></rect>
+<rect class="s2" x="270.9" y="166" width="131.4" height="18"><title>Win81 · 192.168.10.5 · Internet: 3,877</title></rect>
+<path class="s3" d="M404.2,166.0 H404.2 Q405.3,166.0 405.3,167.1 V182.9 Q405.3,184.0 404.2,184.0 H404.2 Z"><title>Win81 · 192.168.10.5 · Broadcast / multicast: 31</title></path>
+<text class="t1" x="411.3" y="179.0" font-size="11.5">62% Internet</text>
+<text class="t1" x="178" y="207.5" font-size="12" text-anchor="end">Win7Pro · 192.168.10.9</text>
+<rect class="s1" x="190.0" y="194" width="127.3" height="18"><title>Win7Pro · 192.168.10.9 · Internal host: 3,759</title></rect>
+<path class="s2" d="M319.3,194.0 H384.1 Q388.1,194.0 388.1,198.0 V208.0 Q388.1,212.0 384.1,212.0 H319.3 Z"><title>Win7Pro · 192.168.10.9 · Internet: 2,000</title></path>
+<text class="t1" x="394.1" y="207.0" font-size="11.5">35% Internet</text>
+<text class="t1" x="178" y="235.5" font-size="12" text-anchor="end">UbuntuServer · 192.168.10.51</text>
+<rect class="s1" x="190.0" y="222" width="72.2" height="18"><title>UbuntuServer · 192.168.10.51 · Internal host: 2,158</title></rect>
+<path class="s2" d="M264.2,222.0 H339.2 Q343.2,222.0 343.2,226.0 V236.0 Q343.2,240.0 339.2,240.0 H264.2 Z"><title>UbuntuServer · 192.168.10.51 · Internet: 2,296</title></path>
+<text class="t1" x="349.3" y="235.0" font-size="11.5">52% Internet</text>
+<text class="t1" x="178" y="263.5" font-size="12" text-anchor="end">Win10-32 · 192.168.10.14</text>
+<rect class="s1" x="190.0" y="250" width="93.3" height="18"><title>Win10-32 · 192.168.10.14 · Internal host: 2,769</title></rect>
+<path class="s2" d="M285.3,250.0 H333.1 Q337.1,250.0 337.1,254.0 V264.0 Q337.1,268.0 333.1,268.0 H285.3 Z"><title>Win10-32 · 192.168.10.14 · Internet: 1,507</title></path>
+<text class="t1" x="343.2" y="263.0" font-size="11.5">35% Internet</text>
+<text class="t1" x="178" y="291.5" font-size="12" text-anchor="end">Ubuntu14-32 · 192.168.10.19</text>
+<rect class="s1" x="190.0" y="278" width="61.3" height="18"><title>Ubuntu14-32 · 192.168.10.19 · Internal host: 1,840</title></rect>
+<path class="s2" d="M253.3,278.0 H307.6 Q311.6,278.0 311.6,282.0 V292.0 Q311.6,296.0 307.6,296.0 H253.3 Z"><title>Ubuntu14-32 · 192.168.10.19 · Internet: 1,696</title></path>
+<text class="t1" x="318.3" y="291.0" font-size="11.5">48% Internet</text>
+<text class="t1" x="178" y="319.5" font-size="12" text-anchor="end">Ubuntu16-32 · 192.168.10.16</text>
+<rect class="s1" x="190.0" y="306" width="49.8" height="18"><title>Ubuntu16-32 · 192.168.10.16 · Internal host: 1,506</title></rect>
+<path class="s2" d="M241.8,306.0 H281.8 Q285.8,306.0 285.8,310.0 V320.0 Q285.8,324.0 281.8,324.0 H241.8 Z"><title>Ubuntu16-32 · 192.168.10.16 · Internet: 1,280</title></path>
+<text class="t1" x="292.5" y="319.0" font-size="11.5">46% Internet</text>
+<text class="t1" x="178" y="347.5" font-size="12" text-anchor="end">WinVista · 192.168.10.8</text>
+<rect class="s1" x="190.0" y="334" width="57.0" height="18"><title>WinVista · 192.168.10.8 · Internal host: 1,716</title></rect>
+<path class="s2" d="M249.0,334.0 H279.1 Q283.1,334.0 283.1,338.0 V348.0 Q283.1,352.0 279.1,352.0 H249.0 Z"><title>WinVista · 192.168.10.8 · Internet: 990</title></path>
+<text class="t1" x="289.1" y="347.0" font-size="11.5">37% Internet</text>
+<text class="t1" x="178" y="375.5" font-size="12" text-anchor="end">Win10-64 · 192.168.10.15</text>
+<rect class="s1" x="190.0" y="362" width="47.0" height="18"><title>Win10-64 · 192.168.10.15 · Internal host: 1,424</title></rect>
+<path class="s2" d="M239.0,362.0 H258.6 Q262.6,362.0 262.6,366.0 V376.0 Q262.6,380.0 258.6,380.0 H239.0 Z"><title>Win10-64 · 192.168.10.15 · Internet: 686</title></path>
+<text class="t1" x="268.7" y="375.0" font-size="11.5">32% Internet</text>
+<text class="t1" x="178" y="403.5" font-size="12" text-anchor="end">Ubuntu14-64 · 192.168.10.17</text>
+<rect class="s1" x="190.0" y="390" width="12.1" height="18"><title>Ubuntu14-64 · 192.168.10.17 · Internal host: 411</title></rect>
+<path class="s2" d="M204.1,390.0 H230.3 Q234.3,390.0 234.3,394.0 V404.0 Q234.3,408.0 230.3,408.0 H204.1 Z"><title>Ubuntu14-64 · 192.168.10.17 · Internet: 877</title></path>
+<text class="t1" x="241.0" y="403.0" font-size="11.5">67% Internet</text>
+<text class="t1" x="178" y="431.5" font-size="12" text-anchor="end">WebServer · 192.168.10.50</text>
+<rect class="s1" x="190.0" y="418" width="10.3" height="18"><title>WebServer · 192.168.10.50 · Internal host: 359</title></rect>
+<rect class="s2" x="202.3" y="418" width="1.7" height="18"><title>WebServer · 192.168.10.50 · Internet: 107</title></rect>
+<path class="s3" d="M206.0,418.0 H206.0 Q207.3,418.0 207.3,419.2 V434.8 Q207.3,436.0 206.0,436.0 H206.0 Z"><title>WebServer · 192.168.10.50 · Broadcast / multicast: 36</title></path>
+<text class="t1" x="213.3" y="431.0" font-size="11.5">21% Internet</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 446" width="734" height="446" role="img" aria-labelledby="title desc">
+<title id="title">Which services the network uses</title>
+<desc id="desc">Phase 4. Connections per Zeek-detected service; identical in Splunk and Elastic. dns: Connections 34,377; ssl: Connections 16,436; http: Connections 4,307; unknown: Connections 3,052; ntp: Connections 1,572; ssh: Connections 136; krb: Connections 50; ftp: Connections 28; other: Connections 172</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .t1 { fill: #191919; } .t2 { fill: #666666; }
+  .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
+    .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<rect class="surface" x="0" y="0" width="734" height="446" rx="8"/>
+<text class="t1" x="16" y="28" font-size="16" font-weight="600">Which services the network uses</text>
+<text class="t2" x="16" y="48" font-size="12.5">Phase 4. Connections per Zeek-detected service; identical in Splunk and Elastic</text>
+<line class="grid" x1="190.0" y1="58" x2="190.0" y2="406" stroke-width="1"/>
+<text class="t2" x="190.0" y="422" font-size="11" text-anchor="middle">0k</text>
+<line class="grid" x1="297.5" y1="58" x2="297.5" y2="406" stroke-width="1"/>
+<text class="t2" x="297.5" y="422" font-size="11" text-anchor="middle">10k</text>
+<line class="grid" x1="405.0" y1="58" x2="405.0" y2="406" stroke-width="1"/>
+<text class="t2" x="405.0" y="422" font-size="11" text-anchor="middle">20k</text>
+<line class="grid" x1="512.5" y1="58" x2="512.5" y2="406" stroke-width="1"/>
+<text class="t2" x="512.5" y="422" font-size="11" text-anchor="middle">30k</text>
+<line class="grid" x1="620.0" y1="58" x2="620.0" y2="406" stroke-width="1"/>
+<text class="t2" x="620.0" y="422" font-size="11" text-anchor="middle">40k</text>
+<line class="axis" x1="190" y1="58" x2="190" y2="406" stroke-width="1"/>
+<text class="t1" x="178" y="77.5" font-size="12.5" text-anchor="end">dns</text>
+<path class="s1" d="M190.0,64.0 H555.6 Q559.6,64.0 559.6,68.0 V78.0 Q559.6,82.0 555.6,82.0 H190.0 Z"><title>dns · Connections: 34,377</title></path>
+<text class="t1" x="565.6" y="77.0" font-size="11.5">34,377</text>
+<text class="t1" x="178" y="117.5" font-size="12.5" text-anchor="end">ssl</text>
+<path class="s1" d="M190.0,104.0 H362.7 Q366.7,104.0 366.7,108.0 V118.0 Q366.7,122.0 362.7,122.0 H190.0 Z"><title>ssl · Connections: 16,436</title></path>
+<text class="t1" x="372.7" y="117.0" font-size="11.5">16,436</text>
+<text class="t1" x="178" y="157.5" font-size="12.5" text-anchor="end">http</text>
+<path class="s1" d="M190.0,144.0 H232.3 Q236.3,144.0 236.3,148.0 V158.0 Q236.3,162.0 232.3,162.0 H190.0 Z"><title>http · Connections: 4,307</title></path>
+<text class="t1" x="242.3" y="157.0" font-size="11.5">4,307</text>
+<text class="t1" x="178" y="197.5" font-size="12.5" text-anchor="end">unknown</text>
+<path class="s1" d="M190.0,184.0 H218.8 Q222.8,184.0 222.8,188.0 V198.0 Q222.8,202.0 218.8,202.0 H190.0 Z"><title>unknown · Connections: 3,052</title></path>
+<text class="t1" x="228.8" y="197.0" font-size="11.5">3,052</text>
+<text class="t1" x="178" y="237.5" font-size="12.5" text-anchor="end">ntp</text>
+<path class="s1" d="M190.0,224.0 H202.9 Q206.9,224.0 206.9,228.0 V238.0 Q206.9,242.0 202.9,242.0 H190.0 Z"><title>ntp · Connections: 1,572</title></path>
+<text class="t1" x="212.9" y="237.0" font-size="11.5">1,572</text>
+<text class="t1" x="178" y="277.5" font-size="12.5" text-anchor="end">ssh</text>
+<path class="s1" d="M190.0,264.0 H190.0 Q191.5,264.0 191.5,265.5 V280.5 Q191.5,282.0 190.0,282.0 H190.0 Z"><title>ssh · Connections: 136</title></path>
+<text class="t1" x="197.5" y="277.0" font-size="11.5">136</text>
+<text class="t1" x="178" y="317.5" font-size="12.5" text-anchor="end">krb</text>
+<path class="s1" d="M190.0,304.0 H190.0 Q190.5,304.0 190.5,304.5 V321.5 Q190.5,322.0 190.0,322.0 H190.0 Z"><title>krb · Connections: 50</title></path>
+<text class="t1" x="196.5" y="317.0" font-size="11.5">50</text>
+<text class="t1" x="178" y="357.5" font-size="12.5" text-anchor="end">ftp</text>
+<path class="s1" d="M190.0,344.0 H190.0 Q190.3,344.0 190.3,344.3 V361.7 Q190.3,362.0 190.0,362.0 H190.0 Z"><title>ftp · Connections: 28</title></path>
+<text class="t1" x="196.3" y="357.0" font-size="11.5">28</text>
+<text class="t1" x="178" y="397.5" font-size="12.5" text-anchor="end">other</text>
+<path class="s1" d="M190.0,384.0 H190.0 Q191.8,384.0 191.8,385.8 V400.2 Q191.8,402.0 190.0,402.0 H190.0 Z"><title>other · Connections: 172</title></path>
+<text class="t1" x="197.8" y="397.0" font-size="11.5">172</text>
+</svg>

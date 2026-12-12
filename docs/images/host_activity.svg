@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 508" width="734" height="508" role="img" aria-labelledby="title desc">
+<title id="title">Connections per internal host</title>
+<desc id="desc">DC · 192.168.10.3: Initiated 12,179, Received 22,350; (not in list) · 192.168.10.1: Initiated 0, Received 12,147; MAC · 192.168.10.25: Initiated 7,587, Received 0; Ubuntu16-64 · 192.168.10.12: Initiated 6,538, Received 123; Win81 · 192.168.10.5: Initiated 6,259, Received 0; Win7Pro · 192.168.10.9: Initiated 5,759, Received 0; UbuntuServer · 192.168.10.51: Initiated 4,455, Received 0; Win10-32 · 192.168.10.14: Initiated 4,279, Received 0; Ubuntu14-32 · 192.168.10.19: Initiated 3,556, Received 1; Ubuntu16-32 · 192.168.10.16: Initiated 2,804, Received 0; WinVista · 192.168.10.8: Initiated 2,706, Received 29; Win10-64 · 192.168.10.15: Initiated 2,112, Received 0; Ubuntu14-64 · 192.168.10.17: Initiated 1,307, Received 0; WebServer · 192.168.10.50: Initiated 502, Received 192</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .t1 { fill: #191919; } .t2 { fill: #666666; }
+  .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
+    .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<rect class="surface" x="0" y="0" width="734" height="508" rx="8"/>
+<text class="t1" x="16" y="28" font-size="16" font-weight="600">Connections per internal host</text>
+<text class="t2" x="16" y="48" font-size="12.5">Phase 1. Initiated vs. received; identical in Splunk and Elastic</text>
+<rect class="s1" x="16" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="31" y="67" font-size="12">Initiated</text>
+<rect class="s2" x="116" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="131" y="67" font-size="12">Received</text>
+<line class="grid" x1="190.0" y1="76" x2="190.0" y2="472" stroke-width="1"/>
+<text class="t2" x="190.0" y="488" font-size="11" text-anchor="middle">0k</text>
+<line class="grid" x1="297.5" y1="76" x2="297.5" y2="472" stroke-width="1"/>
+<text class="t2" x="297.5" y="488" font-size="11" text-anchor="middle">10k</text>
+<line class="grid" x1="405.0" y1="76" x2="405.0" y2="472" stroke-width="1"/>
+<text class="t2" x="405.0" y="488" font-size="11" text-anchor="middle">20k</text>
+<line class="grid" x1="512.5" y1="76" x2="512.5" y2="472" stroke-width="1"/>
+<text class="t2" x="512.5" y="488" font-size="11" text-anchor="middle">30k</text>
+<line class="grid" x1="620.0" y1="76" x2="620.0" y2="472" stroke-width="1"/>
+<text class="t2" x="620.0" y="488" font-size="11" text-anchor="middle">40k</text>
+<line class="axis" x1="190" y1="76" x2="190" y2="472" stroke-width="1"/>
+<text class="t1" x="178" y="95.5" font-size="12" text-anchor="end">DC · 192.168.10.3</text>
+<rect class="s1" x="190.0" y="82" width="128.9" height="18"><title>DC · 192.168.10.3 · Initiated: 12,179</title></rect>
+<path class="s2" d="M320.9,82.0 H557.2 Q561.2,82.0 561.2,86.0 V96.0 Q561.2,100.0 557.2,100.0 H320.9 Z"><title>DC · 192.168.10.3 · Received: 22,350</title></path>
+<text class="t1" x="567.2" y="95.0" font-size="11.5">34,529</text>
+<text class="t1" x="178" y="123.5" font-size="12" text-anchor="end">(not in list) · 192.168.10.1</text>
+<path class="s2" d="M190.0,110.0 H316.6 Q320.6,110.0 320.6,114.0 V124.0 Q320.6,128.0 316.6,128.0 H190.0 Z"><title>(not in list) · 192.168.10.1 · Received: 12,147</title></path>
+<text class="t1" x="326.6" y="123.0" font-size="11.5">12,147</text>
+<text class="t1" x="178" y="151.5" font-size="12" text-anchor="end">MAC · 192.168.10.25</text>
+<path class="s1" d="M190.0,138.0 H267.6 Q271.6,138.0 271.6,142.0 V152.0 Q271.6,156.0 267.6,156.0 H190.0 Z"><title>MAC · 192.168.10.25 · Initiated: 7,587</title></path>
+<text class="t1" x="277.6" y="151.0" font-size="11.5">7,587</text>
+<text class="t1" x="178" y="179.5" font-size="12" text-anchor="end">Ubuntu16-64 · 192.168.10.12</text>
+<rect class="s1" x="190.0" y="166" width="68.3" height="18"><title>Ubuntu16-64 · 192.168.10.12 · Initiated: 6,538</title></rect>
+<path class="s2" d="M260.3,166.0 H260.3 Q261.6,166.0 261.6,167.3 V182.7 Q261.6,184.0 260.3,184.0 H260.3 Z"><title>Ubuntu16-64 · 192.168.10.12 · Received: 123</title></path>
+<text class="t1" x="267.6" y="179.0" font-size="11.5">6,661</text>
+<text class="t1" x="178" y="207.5" font-size="12" text-anchor="end">Win81 · 192.168.10.5</text>
+<path class="s1" d="M190.0,194.0 H253.3 Q257.3,194.0 257.3,198.0 V208.0 Q257.3,212.0 253.3,212.0 H190.0 Z"><title>Win81 · 192.168.10.5 · Initiated: 6,259</title></path>
+<text class="t1" x="263.3" y="207.0" font-size="11.5">6,259</text>
+<text class="t1" x="178" y="235.5" font-size="12" text-anchor="end">Win7Pro · 192.168.10.9</text>
+<path class="s1" d="M190.0,222.0 H247.9 Q251.9,222.0 251.9,226.0 V236.0 Q251.9,240.0 247.9,240.0 H190.0 Z"><title>Win7Pro · 192.168.10.9 · Initiated: 5,759</title></path>
+<text class="t1" x="257.9" y="235.0" font-size="11.5">5,759</text>
+<text class="t1" x="178" y="263.5" font-size="12" text-anchor="end">UbuntuServer · 192.168.10.51</text>
+<path class="s1" d="M190.0,250.0 H233.9 Q237.9,250.0 237.9,254.0 V264.0 Q237.9,268.0 233.9,268.0 H190.0 Z"><title>UbuntuServer · 192.168.10.51 · Initiated: 4,455</title></path>
+<text class="t1" x="243.9" y="263.0" font-size="11.5">4,455</text>
+<text class="t1" x="178" y="291.5" font-size="12" text-anchor="end">Win10-32 · 192.168.10.14</text>
+<path class="s1" d="M190.0,278.0 H232.0 Q236.0,278.0 236.0,282.0 V292.0 Q236.0,296.0 232.0,296.0 H190.0 Z"><title>Win10-32 · 192.168.10.14 · Initiated: 4,279</title></path>
+<text class="t1" x="242.0" y="291.0" font-size="11.5">4,279</text>
+<text class="t1" x="178" y="319.5" font-size="12" text-anchor="end">Ubuntu14-32 · 192.168.10.19</text>
+<path class="s1" d="M190.0,306.0 H224.2 Q228.2,306.0 228.2,310.0 V320.0 Q228.2,324.0 224.2,324.0 H190.0 Z"><title>Ubuntu14-32 · 192.168.10.19 · Initiated: 3,556</title></path>
+<text class="t1" x="234.2" y="319.0" font-size="11.5">3,557</text>
+<text class="t1" x="178" y="347.5" font-size="12" text-anchor="end">Ubuntu16-32 · 192.168.10.16</text>
+<path class="s1" d="M190.0,334.0 H216.1 Q220.1,334.0 220.1,338.0 V348.0 Q220.1,352.0 216.1,352.0 H190.0 Z"><title>Ubuntu16-32 · 192.168.10.16 · Initiated: 2,804</title></path>
+<text class="t1" x="226.1" y="347.0" font-size="11.5">2,804</text>
+<text class="t1" x="178" y="375.5" font-size="12" text-anchor="end">WinVista · 192.168.10.8</text>
+<path class="s1" d="M190.0,362.0 H215.1 Q219.1,362.0 219.1,366.0 V376.0 Q219.1,380.0 215.1,380.0 H190.0 Z"><title>WinVista · 192.168.10.8 · Initiated: 2,706</title></path>
+<text class="t1" x="225.4" y="375.0" font-size="11.5">2,735</text>
+<text class="t1" x="178" y="403.5" font-size="12" text-anchor="end">Win10-64 · 192.168.10.15</text>
+<path class="s1" d="M190.0,390.0 H208.7 Q212.7,390.0 212.7,394.0 V404.0 Q212.7,408.0 208.7,408.0 H190.0 Z"><title>Win10-64 · 192.168.10.15 · Initiated: 2,112</title></path>
+<text class="t1" x="218.7" y="403.0" font-size="11.5">2,112</text>
+<text class="t1" x="178" y="431.5" font-size="12" text-anchor="end">Ubuntu14-64 · 192.168.10.17</text>
+<path class="s1" d="M190.0,418.0 H200.1 Q204.1,418.0 204.1,422.0 V432.0 Q204.1,436.0 200.1,436.0 H190.0 Z"><title>Ubuntu14-64 · 192.168.10.17 · Initiated: 1,307</title></path>
+<text class="t1" x="210.1" y="431.0" font-size="11.5">1,307</text>
+<text class="t1" x="178" y="459.5" font-size="12" text-anchor="end">WebServer · 192.168.10.50</text>
+<rect class="s1" x="190.0" y="446" width="3.4" height="18"><title>WebServer · 192.168.10.50 · Initiated: 502</title></rect>
+<path class="s2" d="M195.4,446.0 H195.4 Q197.5,446.0 197.5,448.1 V461.9 Q197.5,464.0 195.4,464.0 H195.4 Z"><title>WebServer · 192.168.10.50 · Received: 192</title></path>
+<text class="t1" x="203.5" y="459.0" font-size="11.5">694</text>
+</svg>

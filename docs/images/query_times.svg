@@ -1,62 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 400" width="734" height="400" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 520" width="734" height="520" role="img" aria-labelledby="title desc">
 <title id="title">Median query time per phase</title>
-<desc id="desc">Seconds, median of 3 runs, lower is better. Same Zeek data in both tools. 0 · Data inventory: Splunk 0.06 s, Elastic 0.01 s; 1 · Host discovery: Splunk 0.96 s, Elastic 0.08 s; 2 · Subnets: Splunk 0.86 s, Elastic 0.20 s; 3 · Server roles: Splunk 0.29 s, Elastic 0.03 s; 5 · Who talks to whom: Splunk 0.29 s, Elastic 0.10 s</desc>
+<desc id="desc">Seconds, median of 3 runs, lower is better. Same Zeek data in both tools. 0 · Data inventory: Splunk 0.06 s, Elastic 0.01 s; 1 · Host discovery: Splunk 0.97 s, Elastic 0.06 s; 2 · Subnets: Splunk 0.88 s, Elastic 0.16 s; 3 · Server roles: Splunk 0.30 s, Elastic 0.02 s; 4 · Services: Splunk 0.21 s, Elastic 0.03 s; 5 · Who talks to whom: Splunk 0.30 s, Elastic 0.07 s; 6 · Timeline: Splunk 0.22 s, Elastic 0.03 s</desc>
 <style>
   .surface { fill: #ffffff; }
   .t1 { fill: #191919; } .t2 { fill: #666666; }
   .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
-  .s1 { fill: #257de0; } .s2 { fill: #f47230; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
   @media (prefers-color-scheme: dark) {
     .surface { fill: #191919; }
     .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
     .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
-    .s1 { fill: #338ced; } .s2 { fill: #e76624; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
   }
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 </style>
-<rect class="surface" x="0" y="0" width="734" height="400" rx="8"/>
+<rect class="surface" x="0" y="0" width="734" height="520" rx="8"/>
 <text class="t1" x="16" y="28" font-size="16" font-weight="600">Median query time per phase</text>
 <text class="t2" x="16" y="48" font-size="12.5">Seconds, median of 3 runs, lower is better. Same Zeek data in both tools</text>
 <rect class="s1" x="16" y="58" width="10" height="10" rx="2"/>
 <text class="t2" x="31" y="67" font-size="12">Splunk</text>
 <rect class="s2" x="101" y="58" width="10" height="10" rx="2"/>
 <text class="t2" x="116" y="67" font-size="12">Elastic</text>
-<line class="grid" x1="190.0" y1="72" x2="190.0" y2="360" stroke-width="1"/>
-<text class="t2" x="190.0" y="376" font-size="11" text-anchor="middle">0 s</text>
-<line class="grid" x1="276.0" y1="72" x2="276.0" y2="360" stroke-width="1"/>
-<text class="t2" x="276.0" y="376" font-size="11" text-anchor="middle">0.2 s</text>
-<line class="grid" x1="362.0" y1="72" x2="362.0" y2="360" stroke-width="1"/>
-<text class="t2" x="362.0" y="376" font-size="11" text-anchor="middle">0.4 s</text>
-<line class="grid" x1="448.0" y1="72" x2="448.0" y2="360" stroke-width="1"/>
-<text class="t2" x="448.0" y="376" font-size="11" text-anchor="middle">0.6 s</text>
-<line class="grid" x1="534.0" y1="72" x2="534.0" y2="360" stroke-width="1"/>
-<text class="t2" x="534.0" y="376" font-size="11" text-anchor="middle">0.8 s</text>
-<line class="grid" x1="620.0" y1="72" x2="620.0" y2="360" stroke-width="1"/>
-<text class="t2" x="620.0" y="376" font-size="11" text-anchor="middle">1 s</text>
-<line class="axis" x1="190" y1="72" x2="190" y2="360" stroke-width="1"/>
+<line class="grid" x1="190.0" y1="72" x2="190.0" y2="480" stroke-width="1"/>
+<text class="t2" x="190.0" y="496" font-size="11" text-anchor="middle">0 s</text>
+<line class="grid" x1="276.0" y1="72" x2="276.0" y2="480" stroke-width="1"/>
+<text class="t2" x="276.0" y="496" font-size="11" text-anchor="middle">0.2 s</text>
+<line class="grid" x1="362.0" y1="72" x2="362.0" y2="480" stroke-width="1"/>
+<text class="t2" x="362.0" y="496" font-size="11" text-anchor="middle">0.4 s</text>
+<line class="grid" x1="448.0" y1="72" x2="448.0" y2="480" stroke-width="1"/>
+<text class="t2" x="448.0" y="496" font-size="11" text-anchor="middle">0.6 s</text>
+<line class="grid" x1="534.0" y1="72" x2="534.0" y2="480" stroke-width="1"/>
+<text class="t2" x="534.0" y="496" font-size="11" text-anchor="middle">0.8 s</text>
+<line class="grid" x1="620.0" y1="72" x2="620.0" y2="480" stroke-width="1"/>
+<text class="t2" x="620.0" y="496" font-size="11" text-anchor="middle">1 s</text>
+<line class="axis" x1="190" y1="72" x2="190" y2="480" stroke-width="1"/>
 <text class="t1" x="178" y="101.5" font-size="12.5" text-anchor="end">0 · Data inventory</text>
 <path class="s1" d="M190.0,78.0 H210.1 Q214.1,78.0 214.1,82.0 V92.0 Q214.1,96.0 210.1,96.0 H190.0 Z"><title>0 · Data inventory · Splunk: 0.06 s</title></path>
 <text class="t1" x="220.1" y="91.0" font-size="11.5">0.06 s</text>
-<path class="s2" d="M190.0,98.0 H190.3 Q194.3,98.0 194.3,102.0 V112.0 Q194.3,116.0 190.3,116.0 H190.0 Z"><title>0 · Data inventory · Elastic: 0.01 s</title></path>
-<text class="t1" x="200.3" y="111.0" font-size="11.5">0.01 s</text>
+<path class="s2" d="M190.0,98.0 H190.0 Q193.4,98.0 193.4,101.4 V112.6 Q193.4,116.0 190.0,116.0 H190.0 Z"><title>0 · Data inventory · Elastic: 0.01 s</title></path>
+<text class="t1" x="199.4" y="111.0" font-size="11.5">0.01 s</text>
 <text class="t1" x="178" y="161.5" font-size="12.5" text-anchor="end">1 · Host discovery</text>
-<path class="s1" d="M190.0,138.0 H597.9 Q601.9,138.0 601.9,142.0 V152.0 Q601.9,156.0 597.9,156.0 H190.0 Z"><title>1 · Host discovery · Splunk: 0.96 s</title></path>
-<text class="t1" x="607.9" y="151.0" font-size="11.5">0.96 s</text>
-<path class="s2" d="M190.0,158.0 H220.0 Q224.0,158.0 224.0,162.0 V172.0 Q224.0,176.0 220.0,176.0 H190.0 Z"><title>1 · Host discovery · Elastic: 0.08 s</title></path>
-<text class="t1" x="230.0" y="171.0" font-size="11.5">0.08 s</text>
+<path class="s1" d="M190.0,138.0 H601.4 Q605.4,138.0 605.4,142.0 V152.0 Q605.4,156.0 601.4,156.0 H190.0 Z"><title>1 · Host discovery · Splunk: 0.97 s</title></path>
+<text class="t1" x="611.4" y="151.0" font-size="11.5">0.97 s</text>
+<path class="s2" d="M190.0,158.0 H213.5 Q217.5,158.0 217.5,162.0 V172.0 Q217.5,176.0 213.5,176.0 H190.0 Z"><title>1 · Host discovery · Elastic: 0.06 s</title></path>
+<text class="t1" x="223.5" y="171.0" font-size="11.5">0.06 s</text>
 <text class="t1" x="178" y="221.5" font-size="12.5" text-anchor="end">2 · Subnets</text>
-<path class="s1" d="M190.0,198.0 H554.9 Q558.9,198.0 558.9,202.0 V212.0 Q558.9,216.0 554.9,216.0 H190.0 Z"><title>2 · Subnets · Splunk: 0.86 s</title></path>
-<text class="t1" x="564.9" y="211.0" font-size="11.5">0.86 s</text>
-<path class="s2" d="M190.0,218.0 H273.7 Q277.7,218.0 277.7,222.0 V232.0 Q277.7,236.0 273.7,236.0 H190.0 Z"><title>2 · Subnets · Elastic: 0.20 s</title></path>
-<text class="t1" x="283.7" y="231.0" font-size="11.5">0.20 s</text>
+<path class="s1" d="M190.0,198.0 H566.1 Q570.1,198.0 570.1,202.0 V212.0 Q570.1,216.0 566.1,216.0 H190.0 Z"><title>2 · Subnets · Splunk: 0.88 s</title></path>
+<text class="t1" x="576.1" y="211.0" font-size="11.5">0.88 s</text>
+<path class="s2" d="M190.0,218.0 H255.7 Q259.7,218.0 259.7,222.0 V232.0 Q259.7,236.0 255.7,236.0 H190.0 Z"><title>2 · Subnets · Elastic: 0.16 s</title></path>
+<text class="t1" x="265.7" y="231.0" font-size="11.5">0.16 s</text>
 <text class="t1" x="178" y="281.5" font-size="12.5" text-anchor="end">3 · Server roles</text>
-<path class="s1" d="M190.0,258.0 H312.9 Q316.9,258.0 316.9,262.0 V272.0 Q316.9,276.0 312.9,276.0 H190.0 Z"><title>3 · Server roles · Splunk: 0.29 s</title></path>
-<text class="t1" x="322.9" y="271.0" font-size="11.5">0.29 s</text>
-<path class="s2" d="M190.0,278.0 H197.6 Q201.6,278.0 201.6,282.0 V292.0 Q201.6,296.0 197.6,296.0 H190.0 Z"><title>3 · Server roles · Elastic: 0.03 s</title></path>
-<text class="t1" x="207.6" y="291.0" font-size="11.5">0.03 s</text>
-<text class="t1" x="178" y="341.5" font-size="12.5" text-anchor="end">5 · Who talks to whom</text>
-<path class="s1" d="M190.0,318.0 H311.6 Q315.6,318.0 315.6,322.0 V332.0 Q315.6,336.0 311.6,336.0 H190.0 Z"><title>5 · Who talks to whom · Splunk: 0.29 s</title></path>
-<text class="t1" x="321.6" y="331.0" font-size="11.5">0.29 s</text>
-<path class="s2" d="M190.0,338.0 H227.3 Q231.3,338.0 231.3,342.0 V352.0 Q231.3,356.0 227.3,356.0 H190.0 Z"><title>5 · Who talks to whom · Elastic: 0.10 s</title></path>
-<text class="t1" x="237.3" y="351.0" font-size="11.5">0.10 s</text>
+<path class="s1" d="M190.0,258.0 H317.1 Q321.1,258.0 321.1,262.0 V272.0 Q321.1,276.0 317.1,276.0 H190.0 Z"><title>3 · Server roles · Splunk: 0.30 s</title></path>
+<text class="t1" x="327.1" y="271.0" font-size="11.5">0.30 s</text>
+<path class="s2" d="M190.0,278.0 H195.5 Q199.5,278.0 199.5,282.0 V292.0 Q199.5,296.0 195.5,296.0 H190.0 Z"><title>3 · Server roles · Elastic: 0.02 s</title></path>
+<text class="t1" x="205.5" y="291.0" font-size="11.5">0.02 s</text>
+<text class="t1" x="178" y="341.5" font-size="12.5" text-anchor="end">4 · Services</text>
+<path class="s1" d="M190.0,318.0 H276.7 Q280.7,318.0 280.7,322.0 V332.0 Q280.7,336.0 276.7,336.0 H190.0 Z"><title>4 · Services · Splunk: 0.21 s</title></path>
+<text class="t1" x="286.7" y="331.0" font-size="11.5">0.21 s</text>
+<path class="s2" d="M190.0,338.0 H198.0 Q202.0,338.0 202.0,342.0 V352.0 Q202.0,356.0 198.0,356.0 H190.0 Z"><title>4 · Services · Elastic: 0.03 s</title></path>
+<text class="t1" x="208.0" y="351.0" font-size="11.5">0.03 s</text>
+<text class="t1" x="178" y="401.5" font-size="12.5" text-anchor="end">5 · Who talks to whom</text>
+<path class="s1" d="M190.0,378.0 H314.1 Q318.1,378.0 318.1,382.0 V392.0 Q318.1,396.0 314.1,396.0 H190.0 Z"><title>5 · Who talks to whom · Splunk: 0.30 s</title></path>
+<text class="t1" x="324.1" y="391.0" font-size="11.5">0.30 s</text>
+<path class="s2" d="M190.0,398.0 H216.1 Q220.1,398.0 220.1,402.0 V412.0 Q220.1,416.0 216.1,416.0 H190.0 Z"><title>5 · Who talks to whom · Elastic: 0.07 s</title></path>
+<text class="t1" x="226.1" y="411.0" font-size="11.5">0.07 s</text>
+<text class="t1" x="178" y="461.5" font-size="12.5" text-anchor="end">6 · Timeline</text>
+<path class="s1" d="M190.0,438.0 H281.5 Q285.5,438.0 285.5,442.0 V452.0 Q285.5,456.0 281.5,456.0 H190.0 Z"><title>6 · Timeline · Splunk: 0.22 s</title></path>
+<text class="t1" x="291.5" y="451.0" font-size="11.5">0.22 s</text>
+<path class="s2" d="M190.0,458.0 H197.2 Q201.2,458.0 201.2,462.0 V472.0 Q201.2,476.0 197.2,476.0 H190.0 Z"><title>6 · Timeline · Elastic: 0.03 s</title></path>
+<text class="t1" x="207.2" y="471.0" font-size="11.5">0.03 s</text>
 </svg>
