@@ -1,0 +1,13 @@
+``` Phase 2 — Subnets / zones
+    Every private IPv4 address seen in conn.log, grouped by /24.
+    Network (.0) and broadcast (.255) addresses are not hosts and are dropped.
+    Equivalent: elastic/esql/02_subnets.esql ```
+index=zeek sourcetype="bro:conn:json"
+| eval ip = mvappend('id.orig_h', 'id.resp_h')
+| mvexpand ip
+| where cidrmatch("10.0.0.0/8", ip) OR cidrmatch("172.16.0.0/12", ip) OR cidrmatch("192.168.0.0/16", ip)
+| rex field=ip "^(?<net>\d+\.\d+\.\d+)\.(?<last>\d+)$"
+| where last!="0" AND last!="255"
+| eval subnet = net . ".0/24"
+| stats dc(ip) AS hosts count AS conns BY subnet
+| sort - hosts

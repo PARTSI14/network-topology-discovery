@@ -1,0 +1,13 @@
+// Phase 5 — Who talks to whom?
+// Every internal IPv4 originator and its peers. Internal peers keep their IP;
+// broadcast/multicast becomes "broadcast", everything else "external".
+// Equivalent: splunk/searches/05_talkers.spl
+FROM logs-zeek.connection-*
+| WHERE CIDR_MATCH(source.ip, "192.168.10.0/24", "172.16.0.0/16")
+| EVAL dst = CASE(
+    CIDR_MATCH(destination.ip, "224.0.0.0/4", "255.255.255.255/32", "192.168.10.255/32"), "broadcast",
+    CIDR_MATCH(destination.ip, "192.168.10.0/24", "172.16.0.0/16"), TO_STRING(destination.ip),
+    "external")
+| STATS conns = COUNT(*), ports = COUNT_DISTINCT(destination.port), services = VALUES(network.protocol)
+    BY src = source.ip, dst
+| SORT conns DESC

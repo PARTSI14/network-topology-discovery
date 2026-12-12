@@ -1,0 +1,13 @@
+``` Phase 5 — Who talks to whom?
+    Every internal IPv4 originator and its peers. Internal peers keep their IP;
+    broadcast/multicast becomes "broadcast", everything else "external".
+    Equivalent: elastic/esql/05_talkers.esql ```
+index=zeek sourcetype="bro:conn:json"
+| rename id.orig_h AS src, id.resp_h AS dst_ip, id.resp_p AS port
+| where cidrmatch("192.168.10.0/24", src) OR cidrmatch("172.16.0.0/16", src)
+| eval dst = case(cidrmatch("224.0.0.0/4", dst_ip) OR dst_ip="255.255.255.255" OR dst_ip="192.168.10.255", "broadcast",
+                  cidrmatch("192.168.10.0/24", dst_ip) OR cidrmatch("172.16.0.0/16", dst_ip), dst_ip,
+                  true(), "external")
+| stats count AS conns dc(port) AS ports values(service) AS services BY src dst
+| eval services = mvjoin(services, ";")
+| sort - conns

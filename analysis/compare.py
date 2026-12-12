@@ -3,18 +3,20 @@
 
     python3 analysis/run_queries.py 01 && python3 analysis/compare.py
 
-Writes analysis/results/scores.md (committed) and prints it.
-Phase 1 (host discovery): host recall over the ground-truth hosts, internal hosts found
-that are not in the ground truth, and whether both tools return the same host set.
+Writes analysis/results/scores.md and docs/results.md (scores + Mermaid topology diagrams).
+Phase 1: host recall. Phase 2: subnets found vs ground-truth /24s.
+Phase 3: server detection and role accuracy. Phase 5: who-talks-to-whom edges, both tools compared.
 """
 import csv
 import ipaddress
 import json
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "analysis" / "results"
 INTERNAL_NETS = [ipaddress.ip_network(n) for n in ("192.168.10.0/24", "172.16.0.0/16")]
+NOT_HOSTS = {"192.168.10.255", "192.168.10.0", "255.255.255.255"}
 TOOLS = ("splunk", "elastic")
 
 
@@ -57,7 +59,7 @@ def score_phase_01(gt, times):
     ]
     for tool, ips in found.items():
         hit = set(gt) & ips
-        internal = {ip for ip in ips if is_internal(ip)}
+        internal = {ip for ip in ips if is_internal(ip) and ip not in NOT_HOSTS}
         extra = internal - set(gt)
         t = times.get(f"01_{tool}", {}).get("median_s")
         lines.append(
@@ -82,7 +84,7 @@ def score_phase_01(gt, times):
     lines += ["**Ground-truth hosts not seen by either tool:** "
               + (", ".join(f"{ip} ({gt[ip]['hostname']})" for ip in missed) if missed else "none"), ""]
 
-    extra = sorted({ip for ip in any_tool if is_internal(ip)} - set(gt), key=_ip_key)
+    extra = sorted({ip for ip in any_tool if is_internal(ip) and ip not in NOT_HOSTS} - set(gt), key=_ip_key)
     if extra:
         lines += ["**Internal IPs seen but not in the ground truth:** " + ", ".join(extra[:30])
                   + (" …" if len(extra) > 30 else ""), ""]
@@ -96,6 +98,185 @@ def _ip_key(ip):
         return (1, ip)
 
 
+def load_results(phase):
+    out = {}
+    for tool in TOOLS:
+        path = RES / f"{phase}_{tool}.csv"
+        if path.exists():
+            out[tool] = load_csv(path)
+    return out
+
+
+def time_cell(times, key):
+    t = times.get(key, {}).get("median_s")
+    return f"{t:.2f} s" if t is not None else "n/a"
+
+
+def score_phase_02(gt, times):
+    lines = ["## Phase 2: Which subnets / zones?", ""]
+    res = load_results("02")
+    if not res:
+        return lines + ["_No results yet: run `python3 analysis/run_queries.py 02`._", ""]
+    expected = sorted({str(ipaddress.ip_network(ip + "/24", strict=False)) for ip in gt})
+    lines += [f"Ground-truth /24 subnets: {', '.join(expected)}", "",
+              "| Tool | Subnets found | Ground-truth subnets found | Hosts per subnet | Median query time |",
+              "|---|---|---|---|---|"]
+    for tool, rows in res.items():
+        found = {r["subnet"] for r in rows}
+        per = ", ".join(f"{r['subnet']} = {r['hosts']}" for r in rows[:6])
+        lines.append(f"| {tool.capitalize()} | {len(found)} | {len(found & set(expected))} / {len(expected)} | {per} | {time_cell(times, '02_' + tool)} |")
+    return lines + [""]
+
+
+GT_SERVER_ROLES = {"dc_dns", "web_server", "server", "firewall"}
+
+
+def role_matches(gt_role, predicted):
+    if gt_role == "server":          # generic server in the ground truth: any server role counts
+        return True
+    if gt_role == "dc_dns":
+        return predicted in ("dc_dns", "dns")
+    return gt_role == predicted
+
+
+def score_phase_03(gt, times):
+    lines = ["## Phase 3: Which hosts are servers, and of what kind?", ""]
+    res = load_results("03")
+    if not res:
+        return lines + ["_No results yet: run `python3 analysis/run_queries.py 03`._", ""]
+    gt_servers = {ip: r["role"] for ip, r in gt.items() if r["role"] in GT_SERVER_ROLES}
+    lines += ["| Tool | Servers found | Ground-truth servers detected | Correct role | Workstations flagged as servers | Not in ground truth | Median query time |",
+              "|---|---|---|---|---|---|---|"]
+    details = []
+    for tool, rows in res.items():
+        pred = {r["ip"]: r["role"] for r in rows}
+        detected = [ip for ip in gt_servers if ip in pred]
+        correct = [ip for ip in detected if role_matches(gt_servers[ip], pred[ip])]
+        ws_fp = [ip for ip in pred if ip in gt and gt[ip]["role"] == "workstation"]
+        unknown = [ip for ip in pred if ip not in gt]
+        lines.append(f"| {tool.capitalize()} | {len(pred)} | {len(detected)} / {len(gt_servers)} | {len(correct)} / {len(detected)} "
+                     f"| {len(ws_fp)} | {len(unknown)} | {time_cell(times, '03_' + tool)} |")
+        details.append(f"- **{tool.capitalize()}**: " + "; ".join(
+            f"{r['ip']} → {r['role']} (ports {r['ports']}, {r['clients']} clients)" for r in rows[:12]))
+    lines += [""] + details + [""]
+    missed = [f"{ip} ({gt[ip]['hostname']}, {role})" for ip, role in gt_servers.items()
+              if not any(ip in {r["ip"] for r in rows} for rows in res.values())]
+    if missed:
+        lines += ["**Ground-truth servers not detected by either tool:** " + ", ".join(missed), ""]
+    return lines
+
+
+def edges(rows):
+    return {(r["src"], r["dst"]): int(float(r["conns"])) for r in rows}
+
+
+def score_phase_05(gt, times):
+    lines = ["## Phase 5: Who talks to whom?", ""]
+    res = load_results("05")
+    if not res:
+        return lines + ["_No results yet: run `python3 analysis/run_queries.py 05`._", ""]
+    lines += ["| Tool | Edges (src → dst) | Internal ↔ internal | To external | Median query time |", "|---|---|---|---|---|"]
+    sets = {}
+    for tool, rows in res.items():
+        e = edges(rows)
+        sets[tool] = e
+        internal = sum(1 for (_, d) in e if d not in ("external", "broadcast"))
+        external = sum(1 for (_, d) in e if d == "external")
+        lines.append(f"| {tool.capitalize()} | {len(e)} | {internal} | {external} | {time_cell(times, '05_' + tool)} |")
+    lines.append("")
+    if len(sets) == 2:
+        a, b = sets["splunk"], sets["elastic"]
+        same_keys = set(a) == set(b)
+        same_counts = same_keys and all(a[k] == b[k] for k in a)
+        lines.append("Both tools return **identical edges and connection counts**." if same_counts else
+                     f"Edges only in Splunk: {len(set(a) - set(b))}, only in Elastic: {len(set(b) - set(a))}, "
+                     f"same edge with different counts: {sum(1 for k in set(a) & set(b) if a[k] != b[k])}.")
+        lines.append("")
+    return lines
+
+
+# ---------------------------------------------------------------- Mermaid diagrams
+
+def node_id(ip):
+    return "n" + ip.replace(".", "_").replace(":", "_")
+
+
+def mermaid_ground_truth(gt):
+    out = ["```mermaid", "graph LR", '  internet(("Internet"))']
+    zones = {}
+    for ip, r in gt.items():
+        zones.setdefault(r["zone"], []).append((ip, r))
+    for zone, hosts in zones.items():
+        out.append(f'  subgraph {zone}["{zone}"]')
+        for ip, r in hosts:
+            out.append(f'    {node_id(ip)}["{r["hostname"]}<br/>{ip}<br/>{r["role"]}"]')
+        out.append("  end")
+    fw = next((ip for ip, r in gt.items() if r["role"] == "firewall"), None)
+    if fw:
+        out.append(f"  {node_id(fw)} --- internet")
+        for ip, r in gt.items():
+            if ip != fw and r["role"] != "workstation":
+                out.append(f"  {node_id(ip)} --- {node_id(fw)}")
+        out.append(f"  internal_clients --- {node_id(fw)}")
+    out.append("```")
+    return out
+
+
+def mermaid_tool(tool, gt, top=35):
+    talk = load_results("05").get(tool)
+    roles = {r["ip"]: r["role"] for r in load_results("03").get(tool, [])}
+    if not talk:
+        return [f"_No phase 5 results for {tool}._"]
+    e = edges(talk)
+    # one Internet node: sum every host's external traffic
+    ext = Counter()
+    internal = {}
+    for (s, d), n in e.items():
+        if d == "external":
+            ext[s] += n
+        elif d != "broadcast" and s not in NOT_HOSTS and d not in NOT_HOSTS:
+            key = tuple(sorted((s, d)))
+            internal[key] = internal.get(key, 0) + n
+    keep = sorted(internal.items(), key=lambda kv: -kv[1])[:top]
+    nodes = {ip for (a, b), _ in keep for ip in (a, b)} | set(roles)
+    out = ["```mermaid", "graph LR", '  internet(("Internet"))']
+    servers = sorted((ip for ip in nodes if ip in roles), key=_ip_key)
+    clients = sorted((ip for ip in nodes if ip not in roles), key=_ip_key)
+    for label, group in (("servers", servers), ("hosts", clients)):
+        if group:
+            out.append(f'  subgraph {tool}_{label}["{label}"]')
+            for ip in group:
+                name = gt[ip]["hostname"] + "<br/>" if ip in gt else ""
+                role = "<br/>" + roles[ip] if ip in roles else ""
+                out.append(f'    {node_id(ip)}["{name}{ip}{role}"]')
+            out.append("  end")
+    for (a, b), n in keep:
+        out.append(f"  {node_id(a)} -- {n} --- {node_id(b)}")
+    gw_total = sum(ext.values())
+    if gw_total:
+        out.append(f'  {tool}_hosts -- "{gw_total} conns" --- internet' if clients else f"  {node_id(servers[0])} --- internet")
+    out.append("```")
+    return out
+
+
+def write_results_doc(score_lines, gt):
+    doc = ["# Results", "",
+           "_Generated by `analysis/compare.py` from the query outputs in `analysis/results/`._", ""]
+    doc += score_lines[2:]  # drop the '# Scores' title
+    doc += ["## Topology diagrams", "",
+            "Node labels: hostname (only where the ground truth knows it) · IP · role found in phase 3. "
+            f"Edges: the busiest internal ↔ internal pairs from phase 5 with their connection counts; "
+            "all external traffic is collapsed into one Internet node.", "",
+            "### Ground truth (CIC-IDS2017 victim network)", ""]
+    doc += mermaid_ground_truth(gt) + [""]
+    for tool in TOOLS:
+        doc += [f"### Rebuilt by {tool.capitalize()}", ""] + mermaid_tool(tool, gt) + [""]
+    path = ROOT / "docs" / "results.md"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("\n".join(doc) + "\n")
+    return path
+
+
 def main():
     gt = ground_truth()
     times = timings()
@@ -106,11 +287,14 @@ def main():
         "Generated by `analysis/compare.py`; query times are medians of `RUNS` runs from `analysis/run_queries.py`.",
         "",
     ]
-    lines += score_phase_01(gt, times)
+    for scorer in (score_phase_01, score_phase_02, score_phase_03, score_phase_05):
+        lines += scorer(gt, times)
     report = "\n".join(lines)
     RES.mkdir(parents=True, exist_ok=True)
     (RES / "scores.md").write_text(report + "\n")
+    doc = write_results_doc(lines, gt)
     print(report)
+    print(f"[+] {doc.relative_to(ROOT)} written (scores + Mermaid diagrams)")
 
 
 if __name__ == "__main__":

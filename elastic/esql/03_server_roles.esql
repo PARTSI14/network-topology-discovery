@@ -1,0 +1,26 @@
+// Phase 3 — Which hosts are servers, and of what kind?
+// A server = an internal host that accepts completed connections on a port < 10000
+// from at least 2 different internal clients. Its role comes from the ports it serves:
+// 88/389 (Kerberos/LDAP) -> dc_dns, 53 -> dns, 80/443/8080 -> web_server,
+// 139/445 -> file_server, 22 -> ssh_server, anything else -> server.
+// Equivalent: splunk/searches/03_server_roles.spl
+FROM logs-zeek.connection-*
+| WHERE zeek.connection.state IN ("SF", "S1", "S2", "S3", "RSTO", "RSTR")
+  AND CIDR_MATCH(destination.ip, "192.168.10.0/24", "172.16.0.0/16")
+  AND CIDR_MATCH(source.ip, "192.168.10.0/24", "172.16.0.0/16")
+  AND NOT CIDR_MATCH(destination.ip, "192.168.10.255/32")
+  AND destination.port < 10000
+| STATS clients = COUNT_DISTINCT(source.ip), conns = COUNT(*), services = VALUES(network.protocol)
+    BY ip = destination.ip, port = destination.port
+| WHERE clients >= 2
+| EVAL dc  = CASE(port IN (88, 389), 1, 0),
+       dns = CASE(port == 53, 1, 0),
+       web = CASE(port IN (80, 443, 8080), 1, 0),
+       smb = CASE(port IN (139, 445), 1, 0),
+       ssh = CASE(port == 22, 1, 0)
+| STATS ports = VALUES(port), services = VALUES(services), clients = MAX(clients), conns = SUM(conns),
+        dc = MAX(dc), dns = MAX(dns), web = MAX(web), smb = MAX(smb), ssh = MAX(ssh) BY ip
+| EVAL role = CASE(dc == 1, "dc_dns", dns == 1, "dns", web == 1, "web_server",
+                   smb == 1, "file_server", ssh == 1, "ssh_server", "server")
+| KEEP ip, role, ports, services, clients, conns
+| SORT conns DESC
