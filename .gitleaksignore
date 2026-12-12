@@ -1,5 +1,7 @@
-# False positives: curl -u "elastic:$${ELASTIC_PASSWORD}" in docker-compose.yml is a variable
-# reference filled in from .env at run time, not a password. Reviewed 2026-12-12.
+# Reviewed false positives (2026-12-12). The flagged value in docker-compose.yml is the
+# variable reference $${ELASTIC_PASSWORD}, filled in from .env at run time: no real password.
 1fd0cbec96a61f31b8a171ea6b81271d3c8b1262:docker-compose.yml:curl-auth-user:48
 1fd0cbec96a61f31b8a171ea6b81271d3c8b1262:docker-compose.yml:curl-auth-user:65
 7d3bcc315bdeaf46a5840caa876f744d190ba630:docker-compose.yml:curl-auth-user:65
+# The first version of this file quoted that line in its comment and was flagged too.
+a83d88b128ef56fc79fcc99b68a5e0365c61bfef:.gitleaksignore:curl-auth-user:1
