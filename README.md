@@ -80,6 +80,9 @@ Check that phase 0 returns the same counts in both tools as `zeek/logs/expected_
 
 - **Ports 8000/8089 already taken on Windows** → a local Splunk install (`splunkd`) is running.
   Stop it (`Stop-Service Splunkd` as admin) or change the host ports in `docker-compose.yml`.
+- **Splunk Free refuses REST logins from outside the container** (HTTP 401, "Remote login disabled").
+  `splunk/config/ntd_zeek/default/server.conf` sets `allowRemoteLogin = always`; fine because
+  port 8089 is published on 127.0.0.1 only.
 - **2017 data in Splunk**: by default Splunk rejects timestamps older than 2000 days and freezes
   data older than 6 years. `splunk/config/ntd_zeek` sets `MAX_DAYS_AGO` and `frozenTimePeriodInSecs`.
 - **ES|QL returns 1000 rows by default**; `run_queries.py` adds `LIMIT 10000` so both tools return
