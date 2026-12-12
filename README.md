@@ -26,6 +26,12 @@
 
 ## Results
 
+<p>
+  <img src="docs/images/accuracy.svg" alt="Topology recovered vs the ground truth: hosts 13 of 14, subnets 1 of 2, servers 2 of 4, correct role 1 of 2, identical in Splunk and Elastic" width="720">
+  <img src="docs/images/query_times.svg" alt="Median query time per phase: Elastic faster in every phase" width="720">
+  <img src="docs/images/events.svg" alt="Zeek events per log, identical counts in Splunk and Elastic" width="720">
+</p>
+
 Key findings (1 hour of CIC-IDS2017 Monday, 148,829 Zeek events, 14 ground-truth hosts):
 
 - **Same answers.** Splunk and Elastic return identical results in every phase: the same 3,400 IPs,
@@ -87,6 +93,7 @@ docker compose -f docker-compose.yml -f elastic/agent/compose.agent.yml up -d el
 # 6. Run every phase in both tools and score against the ground truth
 python3 analysis/run_queries.py      # → analysis/results/<phase>_<tool>.csv + timings.json
 python3 analysis/compare.py          # → docs/results.md (scores + Mermaid diagrams)
+python3 analysis/charts.py           # → docs/images/*.svg (README charts)
 ```
 
 Check that phase 0 returns the same counts in both tools as `zeek/logs/expected_counts.csv`.
@@ -115,7 +122,7 @@ splunk/searches/       00_…08_ .spl
 splunk/config/ntd_zeek Splunk app: index=zeek, monitor input, props for 2017 data
 elastic/esql/          00_…08_ .esql  (same numbering)
 elastic/agent/         standalone Elastic Agent policy (Zeek integration) + compose file
-analysis/              ground_truth.csv, run_queries.py (SPL + ES|QL, timings), compare.py (scores)
+analysis/              ground_truth.csv, run_queries.py (SPL + ES|QL, timings), compare.py (scores), charts.py (SVGs)
 docs/                  methodology, results, images
 ```
 
