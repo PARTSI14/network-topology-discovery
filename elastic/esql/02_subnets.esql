@@ -2,13 +2,14 @@
 // Every private IPv4 address seen in conn.log, grouped by /24.
 // Network (.0) and broadcast (.255) addresses are not hosts and are dropped.
 // Equivalent: splunk/searches/02_subnets.spl
+// ("last" is a reserved word in ES|QL, so the 4th octet is called o4 here.)
 FROM logs-zeek.connection-*
 | EVAL ip = MV_APPEND(source.ip, destination.ip)
 | MV_EXPAND ip
 | WHERE CIDR_MATCH(ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
 | EVAL ip_text = TO_STRING(ip)
-| DISSECT ip_text "%{o1}.%{o2}.%{o3}.%{last}"
-| WHERE last != "0" AND last != "255"
+| DISSECT ip_text "%{o1}.%{o2}.%{o3}.%{o4}"
+| WHERE o4 != "0" AND o4 != "255"
 | EVAL subnet = CONCAT(o1, ".", o2, ".", o3, ".0/24")
 | STATS hosts = COUNT_DISTINCT(ip), conns = COUNT(*) BY subnet
 | SORT hosts DESC

@@ -3,6 +3,8 @@
 // from at least 2 different internal clients. Its role comes from the ports it serves:
 // 88/389 (Kerberos/LDAP) -> dc_dns, 53 -> dns, 80/443/8080 -> web_server,
 // 139/445 -> file_server, 22 -> ssh_server, anything else -> server.
+// Peer-to-peer discovery ports (137/138 NetBIOS, 1900 SSDP, 5353 mDNS, 5355 LLMNR) are
+// answered by every Windows/macOS workstation, so they do not make a host a server.
 // Equivalent: splunk/searches/03_server_roles.spl
 FROM logs-zeek.connection-*
 | WHERE zeek.connection.state IN ("SF", "S1", "S2", "S3", "RSTO", "RSTR")
@@ -10,6 +12,7 @@ FROM logs-zeek.connection-*
   AND CIDR_MATCH(source.ip, "192.168.10.0/24", "172.16.0.0/16")
   AND NOT CIDR_MATCH(destination.ip, "192.168.10.255/32")
   AND destination.port < 10000
+  AND destination.port NOT IN (137, 138, 1900, 5353, 5355)
 | STATS clients = COUNT_DISTINCT(source.ip), conns = COUNT(*), services = VALUES(network.protocol)
     BY ip = destination.ip, port = destination.port
 | WHERE clients >= 2

@@ -3,12 +3,15 @@
     from at least 2 different internal clients. Its role comes from the ports it serves:
     88/389 (Kerberos/LDAP) -> dc_dns, 53 -> dns, 80/443/8080 -> web_server,
     139/445 -> file_server, 22 -> ssh_server, anything else -> server.
+    Peer-to-peer discovery ports (137/138 NetBIOS, 1900 SSDP, 5353 mDNS, 5355 LLMNR) are
+    answered by every Windows/macOS workstation, so they do not make a host a server.
     Equivalent: elastic/esql/03_server_roles.esql ```
 index=zeek sourcetype="bro:conn:json" conn_state IN ("SF", "S1", "S2", "S3", "RSTO", "RSTR")
 | rename id.orig_h AS client, id.resp_h AS ip, id.resp_p AS port
 | where (cidrmatch("192.168.10.0/24", ip) OR cidrmatch("172.16.0.0/16", ip))
     AND (cidrmatch("192.168.10.0/24", client) OR cidrmatch("172.16.0.0/16", client))
     AND ip!="192.168.10.255" AND port < 10000
+    AND NOT (port=137 OR port=138 OR port=1900 OR port=5353 OR port=5355)
 | stats dc(client) AS clients count AS conns values(service) AS services BY ip port
 | where clients >= 2
 | eval dc  = if(port=88 OR port=389, 1, 0),
