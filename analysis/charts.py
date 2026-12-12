@@ -19,18 +19,21 @@ IMG = ROOT / "docs" / "images"
 
 SERIES = {"splunk": ("Splunk", 1), "elastic": ("Elastic", 2)}  # tool -> (label, categorical slot)
 PHASES = {"00": "0 · Data inventory", "01": "1 · Host discovery", "02": "2 · Subnets",
-          "03": "3 · Server roles", "05": "5 · Who talks to whom"}
+          "03": "3 · Server roles", "04": "4 · Services", "05": "5 · Who talks to whom",
+          "06": "6 · Timeline"}
 
 STYLE = """
   .surface { fill: #ffffff; }
   .t1 { fill: #191919; } .t2 { fill: #666666; }
   .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
-  .s1 { fill: #257de0; } .s2 { fill: #f47230; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; } .s3 { fill: #00b894; } .s4 { fill: #f2a600; }
+  .l1 { stroke: #257de0; } .l2 { stroke: #f47230; } .l3 { stroke: #00b894; } .l4 { stroke: #f2a600; }
   @media (prefers-color-scheme: dark) {
     .surface { fill: #191919; }
     .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
     .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
-    .s1 { fill: #338ced; } .s2 { fill: #e76624; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; } .s3 { fill: #00a888; } .s4 { fill: #d28e05; }
+    .l1 { stroke: #338ced; } .l2 { stroke: #e76624; } .l3 { stroke: #00a888; } .l4 { stroke: #d28e05; }
   }
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 """
@@ -200,8 +203,199 @@ def chart_events():
                       fmt=lambda v: f"{v:,.0f}", ticks_fmt=lambda v: f"{v / 1000:g}k")
 
 
+# ---------------------------------------------------------------- stacked bars and lines
+
+def svg_open(w, h, title, subtitle, desc):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+            f'role="img" aria-labelledby="title desc">',
+            f'<title id="title">{escape(title)}</title>', f'<desc id="desc">{escape(desc)}</desc>',
+            f"<style>{STYLE}</style>",
+            f'<rect class="surface" x="0" y="0" width="{w}" height="{h}" rx="8"/>',
+            f'<text class="t1" x="16" y="28" font-size="16" font-weight="600">{escape(title)}</text>',
+            f'<text class="t2" x="16" y="48" font-size="12.5">{escape(subtitle)}</text>']
+
+
+def legend(out, items, y=58):
+    lx = 16
+    for slot, label in items:
+        out.append(f'<rect class="s{slot}" x="{lx}" y="{y}" width="10" height="10" rx="2"/>')
+        out.append(f'<text class="t2" x="{lx + 15}" y="{y + 9}" font-size="12">{escape(label)}</text>')
+        lx += 15 + 7 * len(label) + 22
+
+
+def stacked_hbar(path, title, subtitle, categories, parts, values, fmt_total):
+    """categories: [label]; parts: [(slot, name)]; values: [[v per part] per category]."""
+    top, rowh = 82, BAR + 10
+    H = top + len(categories) * rowh + 34
+    x0 = LABEL_W
+    totals = [sum(v) for v in values]
+    vmax, step = nice_max(max(totals) or 1)
+    sx = lambda v: PLOT_W * v / vmax
+    desc = "; ".join(f"{c}: " + ", ".join(f"{n} {v:,}" for (_, n), v in zip(parts, vals))
+                     for c, vals in zip(categories, values))
+    out = svg_open(W, H, title, subtitle, desc)
+    legend(out, parts)
+    plot_bottom = top + len(categories) * rowh - 6
+    v = 0.0
+    while v <= vmax + 1e-9:
+        x = x0 + sx(v)
+        out.append(f'<line class="grid" x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" y2="{plot_bottom + 4}" stroke-width="1"/>')
+        out.append(f'<text class="t2" x="{x:.1f}" y="{plot_bottom + 20}" font-size="11" text-anchor="middle">{v / 1000:g}k</text>'
+                   if vmax >= 2000 else
+                   f'<text class="t2" x="{x:.1f}" y="{plot_bottom + 20}" font-size="11" text-anchor="middle">{v:g}</text>')
+        v += step
+    out.append(f'<line class="axis" x1="{x0}" y1="{top - 6}" x2="{x0}" y2="{plot_bottom + 4}" stroke-width="1"/>')
+    for i, (cat, vals) in enumerate(zip(categories, values)):
+        y = top + i * rowh
+        out.append(f'<text class="t1" x="{x0 - 12}" y="{y + BAR / 2 + 4.5:.1f}" font-size="12" text-anchor="end">{escape(cat)}</text>')
+        x = x0
+        drawn = [(slot, name, val) for (slot, name), val in zip(parts, vals) if sx(val) >= 1]
+        for k, (slot, name, val) in enumerate(drawn):
+            w = sx(val)
+            last = k == len(drawn) - 1
+            seg_w = w if last else max(w - GAP, 0.5)   # 2px surface gap between segments
+            shape = (f'<path class="s{slot}" d="{bar_path(x, y, seg_w, BAR)}">' if last else
+                     f'<rect class="s{slot}" x="{x:.1f}" y="{y}" width="{seg_w:.1f}" height="{BAR}">')
+            out.append(shape + f'<title>{escape(f"{cat} · {name}: {val:,}")}</title>' + ("</path>" if last else "</rect>"))
+            x += w
+        out.append(f'<text class="t1" x="{x0 + sx(totals[i]) + 6:.1f}" y="{y + BAR / 2 + 4:.1f}" font-size="11.5">{escape(fmt_total(vals))}</text>')
+    out.append("</svg>")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out) + "\n")
+    return path
+
+
+def line_chart(path, title, subtitle, xs, series, x_label_every=10):
+    """xs: [str]; series: [(slot, name, [values])]. End labels name each line."""
+    LW = 720
+    left, right, top = 56, 110, 82
+    plot_w, plot_h = LW - left - right, 220
+    H = top + plot_h + 40
+    vmax, step = nice_max(max(max(v) for _, _, v in series) or 1)
+    sx = lambda i: left + plot_w * i / max(len(xs) - 1, 1)
+    sy = lambda v: top + plot_h - plot_h * v / vmax
+    desc = "; ".join(f"{n}: min {min(v):,}, max {max(v):,} connections per minute" for _, n, v in series)
+    out = svg_open(LW, H, title, subtitle, desc)
+    legend(out, [(slot, name) for slot, name, _ in series])
+    v = 0.0
+    while v <= vmax + 1e-9:
+        y = sy(v)
+        out.append(f'<line class="grid" x1="{left}" y1="{y:.1f}" x2="{left + plot_w}" y2="{y:.1f}" stroke-width="1"/>')
+        out.append(f'<text class="t2" x="{left - 8}" y="{y + 4:.1f}" font-size="11" text-anchor="end">{v:,.0f}</text>')
+        v += step
+    for i, x in enumerate(xs):
+        if i % x_label_every == 0 or i == len(xs) - 1:
+            out.append(f'<text class="t2" x="{sx(i):.1f}" y="{top + plot_h + 18}" font-size="11" text-anchor="middle">{escape(x[-5:])}</text>')
+    out.append(f'<text class="t2" x="{left + plot_w / 2:.1f}" y="{top + plot_h + 34}" font-size="11" text-anchor="middle">UTC, 2017-07-03</text>')
+    # end labels: sorted by value, nudged apart, with a connector when moved
+    ends = sorted(((sy(vals[-1]), slot, name) for slot, name, vals in series), key=lambda t: t[0])
+    placed, last_y = [], -1e9
+    for y, slot, name in ends:
+        ly = max(y, last_y + 14)
+        placed.append((y, ly, slot, name))
+        last_y = ly
+    for slot, name, vals in series:
+        pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(vals))
+        out.append(f'<polyline class="l{slot}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="{pts}">'
+                   f'<title>{escape(name)}</title></polyline>')
+    for y, ly, slot, name in placed:
+        ex = left + plot_w
+        if abs(ly - y) > 1:
+            out.append(f'<line class="axis" x1="{ex + 3}" y1="{y:.1f}" x2="{ex + 9}" y2="{ly:.1f}" stroke-width="1"/>')
+        out.append(f'<text class="t1" x="{ex + 12}" y="{ly + 4:.1f}" font-size="11.5">{escape(name)}</text>')
+    out.append("</svg>")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out) + "\n")
+    return path
+
+
+def first_tool_rows(phase):
+    res = compare.load_results(phase)
+    for tool in SERIES:
+        if tool in res:
+            return res[tool]
+    return None
+
+
+def host_label(ip, gt):
+    return f"{gt[ip]['hostname']} · {ip}" if ip in gt else f"(not in list) · {ip}"
+
+
+def chart_host_activity():
+    rows = first_tool_rows("01")
+    if not rows:
+        return None
+    gt = compare.ground_truth()
+    hosts = [r for r in rows if compare.is_internal(r["ip"]) and r["ip"] not in compare.NOT_HOSTS]
+    hosts.sort(key=lambda r: -int(float(r["conns"])))
+    vals = [[int(float(r["as_orig"])), int(float(r["as_resp"]))] for r in hosts]
+    return stacked_hbar(IMG / "host_activity.svg", "Connections per internal host",
+                        "Phase 1. Initiated vs. received; identical in Splunk and Elastic",
+                        [host_label(r["ip"], gt) for r in hosts], [(1, "Initiated"), (2, "Received")], vals,
+                        lambda v: f"{sum(v):,}")
+
+
+def chart_internal_external():
+    rows = first_tool_rows("05")
+    if not rows:
+        return None
+    gt = compare.ground_truth()
+    per = {}
+    for r in rows:
+        src, dst, n = r["src"], r["dst"], int(float(r["conns"]))
+        bucket = 2 if dst == "external" else 3 if dst == "broadcast" else 0
+        per.setdefault(src, [0, 0, 0, 0])[bucket if bucket else 1] += n
+    order = sorted(per, key=lambda ip: -sum(per[ip]))
+    vals = [[per[ip][1], per[ip][2], per[ip][3]] for ip in order]
+    return stacked_hbar(IMG / "internal_external.svg", "Where each host's connections go",
+                        "Phase 5. Connections initiated by each internal host, by destination",
+                        [host_label(ip, gt) for ip in order],
+                        [(1, "Internal host"), (2, "Internet"), (3, "Broadcast / multicast")], vals,
+                        lambda v: f"{(v[1] / sum(v) if sum(v) else 0):.0%} Internet")
+
+
+def chart_services():
+    rows = first_tool_rows("04")
+    if not rows:
+        return None
+    from collections import Counter
+    total = Counter()
+    for r in rows:
+        total[r["service"]] += int(float(r["conns"]))
+    top = total.most_common(8)
+    rest = sum(total.values()) - sum(n for _, n in top)
+    if rest:
+        top.append(("other", rest))
+    same = compare.agreement("04", ["service", "proto"], "conns") or ""
+    sub = "Phase 4. Connections per Zeek-detected service" + ("; identical in Splunk and Elastic" if "identical" in same else "")
+    return hbar_chart(IMG / "services.svg", "Which services the network uses", sub,
+                      [s for s, _ in top], [("s1", "Connections", [n for _, n in top], [f"{n:,}" for _, n in top])],
+                      fmt=lambda v: f"{v:,.0f}", ticks_fmt=lambda v: f"{v / 1000:g}k")
+
+
+def chart_timeline():
+    rows = first_tool_rows("06")
+    if not rows:
+        return None
+    from collections import Counter, defaultdict
+    per = defaultdict(Counter)
+    totals = Counter()
+    for r in rows:
+        per[r["minute"]][r["service"]] += int(float(r["conns"]))
+        totals[r["service"]] += int(float(r["conns"]))
+    minutes = sorted(per)
+    top = [s for s, _ in totals.most_common(3)]
+    series = [(i + 1, s, [per[m][s] for m in minutes]) for i, s in enumerate(top)]
+    series.append((4, "other", [sum(n for s, n in per[m].items() if s not in top) for m in minutes]))
+    same = compare.agreement("06", ["minute", "service"], "conns") or ""
+    sub = "Phase 6. Connections per minute by service" + ("; identical in Splunk and Elastic" if "identical" in same else "")
+    return line_chart(IMG / "timeline.svg", "Network activity over the hour", sub, minutes, series)
+
+
+
 def main():
-    made = [p for p in (chart_events(), chart_query_times(), chart_accuracy()) if p]
+    made = [p for p in (chart_events(), chart_query_times(), chart_accuracy(), chart_host_activity(),
+                    chart_internal_external(), chart_services(), chart_timeline()) if p]
     for p in made:
         print(f"[+] {p.relative_to(ROOT)}")
     if not made:

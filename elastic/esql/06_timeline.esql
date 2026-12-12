@@ -1,0 +1,8 @@
+// Phase 6 — When is the network active?
+// Connections per minute and service, in UTC.
+// Equivalent: splunk/searches/06_timeline.spl
+FROM logs-zeek.connection-*
+| EVAL service = COALESCE(network.protocol, "unknown"),
+       minute = DATE_FORMAT("yyyy-MM-dd'T'HH:mm", DATE_TRUNC(1 minute, @timestamp))
+| STATS conns = COUNT(*) BY minute, service
+| SORT minute, service

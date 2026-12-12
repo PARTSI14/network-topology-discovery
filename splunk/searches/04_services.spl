@@ -1,0 +1,8 @@
+``` Phase 4 — Which services run on the network?
+    Connections per Zeek-detected service (dns, ssl, http, ...) and transport.
+    Connections where Zeek recognised no protocol are counted as "unknown".
+    Equivalent: elastic/esql/04_services.esql ```
+index=zeek sourcetype="bro:conn:json"
+| eval service = coalesce(service, "unknown")
+| stats count AS conns dc('id.resp_h') AS servers dc('id.orig_h') AS clients BY service proto
+| sort - conns

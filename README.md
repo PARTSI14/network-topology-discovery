@@ -3,7 +3,7 @@
 > Same Zeek logs, same questions, two SIEMs. How accurately does each one rebuild a network's
 > topology from passive traffic, compared with the known ground truth?
 
-**Status:** phases 0–5 done in both tools and scored against the ground truth. Phase 8 (asset inventory) planned.
+**Status:** phases 0–6 done in both tools and scored against the ground truth. Phase 8 (asset inventory) planned.
 
 ## What this project does
 
@@ -21,7 +21,9 @@
 | 1 | Which hosts exist? | [01](splunk/searches/01_host_discovery.spl) | [01](elastic/esql/01_host_discovery.esql) |
 | 2 | Which subnets / zones? | [02](splunk/searches/02_subnets.spl) | [02](elastic/esql/02_subnets.esql) |
 | 3 | Which hosts are servers, and of what kind? | [03](splunk/searches/03_server_roles.spl) | [03](elastic/esql/03_server_roles.esql) |
+| 4 | Which services run on the network? | [04](splunk/searches/04_services.spl) | [04](elastic/esql/04_services.esql) |
 | 5 | Who talks to whom? | [05](splunk/searches/05_talkers.spl) | [05](elastic/esql/05_talkers.esql) |
+| 6 | When is the network active? | [06](splunk/searches/06_timeline.spl) | [06](elastic/esql/06_timeline.esql) |
 | 8 | Asset inventory (IP, role, zone) | _planned_ | _planned_ |
 
 ## Results
@@ -31,6 +33,16 @@
   <img src="docs/images/query_times.svg" alt="Median query time per phase: Elastic faster in every phase" width="720">
   <img src="docs/images/events.svg" alt="Zeek events per log, identical counts in Splunk and Elastic" width="720">
 </p>
+
+<details>
+<summary><b>What the network looks like</b> (hosts, destinations, services, activity over the hour)</summary>
+<p>
+  <img src="docs/images/host_activity.svg" alt="Connections per internal host, initiated vs received" width="720">
+  <img src="docs/images/internal_external.svg" alt="Where each host's connections go: internal hosts, Internet, broadcast" width="720">
+  <img src="docs/images/services.svg" alt="Connections per Zeek-detected service" width="720">
+  <img src="docs/images/timeline.svg" alt="Connections per minute by service over the hour" width="720">
+</p>
+</details>
 
 Key findings (1 hour of CIC-IDS2017 Monday, 148,829 Zeek events, 14 ground-truth hosts):
 

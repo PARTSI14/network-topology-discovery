@@ -1,0 +1,9 @@
+// Phase 4 — Which services run on the network?
+// Connections per Zeek-detected service (dns, ssl, http, ...) and transport.
+// Connections where Zeek recognised no protocol are counted as "unknown".
+// Equivalent: splunk/searches/04_services.spl
+FROM logs-zeek.connection-*
+| EVAL service = COALESCE(network.protocol, "unknown")
+| STATS conns = COUNT(*), servers = COUNT_DISTINCT(destination.ip), clients = COUNT_DISTINCT(source.ip)
+    BY service, proto = network.transport
+| SORT conns DESC
