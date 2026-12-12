@@ -1,0 +1,1271 @@
+{
+  "id": "f95ebd86-0278-44f2-926d-67db3381d198",
+  "outputs": {
+    "default": {
+      "type": "elasticsearch",
+      "hosts": [
+        "http://elasticsearch:9200"
+      ],
+      "preset": "balanced",
+      "username": "${ES_USERNAME}",
+      "password": "${ES_PASSWORD}"
+    }
+  },
+  "inputs": [
+    {
+      "id": "logfile-zeek-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+      "revision": 1,
+      "name": "zeek-ntd",
+      "type": "logfile",
+      "data_stream": {
+        "namespace": "default"
+      },
+      "use_output": "default",
+      "package_policy_id": "ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+      "streams": [
+        {
+          "id": "logfile-zeek.capture_loss-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.capture_loss"
+          },
+          "paths": [
+            "/data/zeek/capture_loss.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-capture-loss"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.connection-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.connection"
+          },
+          "paths": [
+            "/data/zeek/conn.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-connection"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.dce_rpc-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.dce_rpc"
+          },
+          "paths": [
+            "/data/zeek/dce_rpc.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-dce-rpc"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.dhcp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.dhcp"
+          },
+          "paths": [
+            "/data/zeek/dhcp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-dhcp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.dnp3-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.dnp3"
+          },
+          "paths": [
+            "/data/zeek/dnp3.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "zeek-dnp3"
+          ],
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.dns-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.dns"
+          },
+          "paths": [
+            "/data/zeek/dns.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-dns"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.dpd-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.dpd"
+          },
+          "paths": [
+            "/data/zeek/dpd.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "zeek-dpd"
+          ],
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.files-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.files"
+          },
+          "paths": [
+            "/data/zeek/files.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "zeek-files"
+          ],
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ftp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ftp"
+          },
+          "paths": [
+            "/data/zeek/ftp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ftp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.http-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.http"
+          },
+          "paths": [
+            "/data/zeek/http.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-http"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.intel-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.intel"
+          },
+          "paths": [
+            "/data/zeek/intel.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-intel"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.irc-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.irc"
+          },
+          "paths": [
+            "/data/zeek/irc.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-irc"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.kerberos-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.kerberos"
+          },
+          "paths": [
+            "/data/zeek/kerberos.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-kerberos"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.known_certs-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.known_certs"
+          },
+          "paths": [
+            "/data/zeek/known_certs.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-known_certs"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.known_hosts-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.known_hosts"
+          },
+          "paths": [
+            "/data/zeek/known_hosts.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-known_hosts"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.known_services-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.known_services"
+          },
+          "paths": [
+            "/data/zeek/known_services.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-known_services"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.modbus-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.modbus"
+          },
+          "paths": [
+            "/data/zeek/modbus.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-modbus"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.mysql-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.mysql"
+          },
+          "paths": [
+            "/data/zeek/mysql.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-mysql"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.notice-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.notice"
+          },
+          "paths": [
+            "/data/zeek/notice.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-notice"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ntlm-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ntlm"
+          },
+          "paths": [
+            "/data/zeek/ntlm.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ntlm"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ntp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ntp"
+          },
+          "paths": [
+            "/data/zeek/ntp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ntp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ocsp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ocsp"
+          },
+          "paths": [
+            "/data/zeek/ocsp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ocsp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.pe-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.pe"
+          },
+          "paths": [
+            "/data/zeek/pe.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-pe"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.radius-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.radius"
+          },
+          "paths": [
+            "/data/zeek/radius.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-radius"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.rdp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.rdp"
+          },
+          "paths": [
+            "/data/zeek/rdp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-rdp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.rfb-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.rfb"
+          },
+          "paths": [
+            "/data/zeek/rfb.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-rfb"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.signature-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.signature"
+          },
+          "paths": [
+            "/data/zeek/signature.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-signature"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.sip-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.sip"
+          },
+          "paths": [
+            "/data/zeek/sip.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-sip"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.smb_cmd-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.smb_cmd"
+          },
+          "paths": [
+            "/data/zeek/smb_cmd.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-smb-cmd"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.smb_files-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.smb_files"
+          },
+          "paths": [
+            "/data/zeek/smb_files.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-smb-files"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.smb_mapping-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.smb_mapping"
+          },
+          "paths": [
+            "/data/zeek/smb_mapping.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek.smb_mapping"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.smtp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.smtp"
+          },
+          "paths": [
+            "/data/zeek/smtp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-smtp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.snmp-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.snmp"
+          },
+          "paths": [
+            "/data/zeek/snmp.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-snmp"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.socks-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.socks"
+          },
+          "paths": [
+            "/data/zeek/socks.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-socks"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.software-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.software"
+          },
+          "paths": [
+            "/data/zeek/software.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-software"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ssh-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ssh"
+          },
+          "paths": [
+            "/data/zeek/ssh.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ssh"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.ssl-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.ssl"
+          },
+          "paths": [
+            "/data/zeek/ssl.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-ssl"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.stats-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.stats"
+          },
+          "paths": [
+            "/data/zeek/stats.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-stats"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.syslog-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.syslog"
+          },
+          "paths": [
+            "/data/zeek/syslog.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-syslog"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.traceroute-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.traceroute"
+          },
+          "paths": [
+            "/data/zeek/traceroute.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-traceroute"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.tunnel-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.tunnel"
+          },
+          "paths": [
+            "/data/zeek/tunnel.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-tunnel"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.weird-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.weird"
+          },
+          "paths": [
+            "/data/zeek/weird.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-weird"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        },
+        {
+          "id": "logfile-zeek.x509-ce7382e7-684e-4e4b-ab3c-35d5952e25a4",
+          "data_stream": {
+            "type": "logs",
+            "dataset": "zeek.x509"
+          },
+          "paths": [
+            "/data/zeek/x509.log"
+          ],
+          "exclude_files": [
+            "\\.gz$"
+          ],
+          "tags": [
+            "forwarded",
+            "zeek-x509"
+          ],
+          "publisher_pipeline.disable_host": true,
+          "allow_deprecated_use": true
+        }
+      ],
+      "meta": {
+        "package": {
+          "name": "zeek",
+          "version": "5.0.2",
+          "policy_template": "zeek",
+          "release": "ga"
+        }
+      }
+    }
+  ],
+  "secret_references": [],
+  "revision": 2,
+  "agent": {
+    "download": {
+      "sourceURI": "https://artifacts.elastic.co/downloads/",
+      "sources": [
+        "https://artifacts.elastic.co/downloads/"
+      ]
+    },
+    "monitoring": {
+      "enabled": false,
+      "logs": false,
+      "metrics": false,
+      "traces": false
+    },
+    "features": {}
+  },
+  "namespaces": [
+    "default"
+  ],
+  "output_permissions": {
+    "default": {
+      "_elastic_agent_monitoring": {
+        "indices": []
+      },
+      "_elastic_agent_checks": {
+        "cluster": [
+          "monitor"
+        ]
+      },
+      "ce7382e7-684e-4e4b-ab3c-35d5952e25a4": {
+        "indices": [
+          {
+            "names": [
+              "logs-zeek.capture_loss-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.connection-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.dce_rpc-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.dhcp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.dnp3-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.dns-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.dpd-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.files-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ftp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.http-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.intel-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.irc-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.kerberos-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.known_certs-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.known_hosts-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.known_services-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.modbus-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.mysql-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.notice-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ntlm-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ntp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ocsp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.pe-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.radius-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.rdp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.rfb-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.signature-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.sip-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.smb_cmd-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.smb_files-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.smb_mapping-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.smtp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.snmp-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.socks-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.software-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ssh-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.ssl-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.stats-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.syslog-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.traceroute-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.tunnel-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.weird-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          },
+          {
+            "names": [
+              "logs-zeek.x509-default"
+            ],
+            "privileges": [
+              "auto_configure",
+              "create_doc"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Standalone Elastic Agent (Zeek integration) -> logs-zeek.* data streams
+# Run: docker compose -f docker-compose.yml -f elastic/agent/compose.agent.yml up -d elastic-agent
+services:
+  elastic-agent:
+    image: docker.elastic.co/elastic-agent/elastic-agent:${STACK_VERSION}
+    container_name: ntd-elastic-agent
+    user: root
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    environment:
+      ES_USERNAME: elastic
+      ES_PASSWORD: ${ELASTIC_PASSWORD}
+    volumes:
+      - ./elastic/agent/elastic-agent.yml:/usr/share/elastic-agent/elastic-agent.yml:ro
+      - ./zeek/logs:/data/zeek:ro
+    mem_limit: 1g
+    restart: unless-stopped
