@@ -13,7 +13,7 @@ shopt -s nullglob
 pcaps=("$PCAP_DIR"/*.pcap)
 (( ${#pcaps[@]} )) || { echo "[!] No .pcap in $PCAP_DIR — run data/download.sh first"; exit 1; }
 
-rm -rf "$LOG_DIR" && mkdir -p "$LOG_DIR"
+mkdir -p "$LOG_DIR" && find "$LOG_DIR" -mindepth 1 -delete
 
 for pcap in "${pcaps[@]}"; do
   name="$(basename "$pcap")"
