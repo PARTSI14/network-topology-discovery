@@ -62,9 +62,9 @@ services:
       KIBANA_PASSWORD: ${KIBANA_PASSWORD:?set KIBANA_PASSWORD in .env}
     command: >
       bash -c '
-        until curl -s -X POST -u "elastic:$${ELASTIC_PASSWORD}"
-          -H "Content-Type: application/json"
-          http://elasticsearch:9200/_security/user/kibana_system/_password
+        until curl -s -X POST -u "elastic:$${ELASTIC_PASSWORD}" \
+          -H "Content-Type: application/json" \
+          http://elasticsearch:9200/_security/user/kibana_system/_password \
           -d "{\"password\":\"$${KIBANA_PASSWORD}\"}" | grep -q "^{}";
         do echo "waiting for elasticsearch..."; sleep 5; done;
         echo "kibana_system password set"'
