@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 340" width="734" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Topology recovered vs. the ground truth</title>
+<desc id="desc">Share of the ground truth recovered. Both tools score identically. Hosts found (phase 1): Splunk 13 / 14, Elastic 13 / 14; Subnets found (phase 2): Splunk 1 / 2, Elastic 1 / 2; Servers detected (phase 3): Splunk 2 / 4, Elastic 2 / 4; Correct role, of detected: Splunk 1 / 2, Elastic 1 / 2</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .t1 { fill: #191919; } .t2 { fill: #666666; }
+  .grid { stroke: #e6e6e6; } .axis { stroke: #c4c4c4; }
+  .s1 { fill: #257de0; } .s2 { fill: #f47230; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .t1 { fill: #efefef; } .t2 { fill: #9c9c9c; }
+    .grid { stroke: #2e2e2e; } .axis { stroke: #4a4a4a; }
+    .s1 { fill: #338ced; } .s2 { fill: #e76624; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<rect class="surface" x="0" y="0" width="734" height="340" rx="8"/>
+<text class="t1" x="16" y="28" font-size="16" font-weight="600">Topology recovered vs. the ground truth</text>
+<text class="t2" x="16" y="48" font-size="12.5">Share of the ground truth recovered. Both tools score identically</text>
+<rect class="s1" x="16" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="31" y="67" font-size="12">Splunk</text>
+<rect class="s2" x="101" y="58" width="10" height="10" rx="2"/>
+<text class="t2" x="116" y="67" font-size="12">Elastic</text>
+<line class="grid" x1="190.0" y1="72" x2="190.0" y2="300" stroke-width="1"/>
+<text class="t2" x="190.0" y="316" font-size="11" text-anchor="middle">0%</text>
+<line class="grid" x1="276.0" y1="72" x2="276.0" y2="300" stroke-width="1"/>
+<text class="t2" x="276.0" y="316" font-size="11" text-anchor="middle">20%</text>
+<line class="grid" x1="362.0" y1="72" x2="362.0" y2="300" stroke-width="1"/>
+<text class="t2" x="362.0" y="316" font-size="11" text-anchor="middle">40%</text>
+<line class="grid" x1="448.0" y1="72" x2="448.0" y2="300" stroke-width="1"/>
+<text class="t2" x="448.0" y="316" font-size="11" text-anchor="middle">60%</text>
+<line class="grid" x1="534.0" y1="72" x2="534.0" y2="300" stroke-width="1"/>
+<text class="t2" x="534.0" y="316" font-size="11" text-anchor="middle">80%</text>
+<line class="grid" x1="620.0" y1="72" x2="620.0" y2="300" stroke-width="1"/>
+<text class="t2" x="620.0" y="316" font-size="11" text-anchor="middle">100%</text>
+<line class="axis" x1="190" y1="72" x2="190" y2="300" stroke-width="1"/>
+<text class="t1" x="178" y="101.5" font-size="12.5" text-anchor="end">Hosts found (phase 1)</text>
+<path class="s1" d="M190.0,78.0 H585.3 Q589.3,78.0 589.3,82.0 V92.0 Q589.3,96.0 585.3,96.0 H190.0 Z"><title>Hosts found (phase 1) · Splunk: 13 / 14</title></path>
+<text class="t1" x="595.3" y="91.0" font-size="11.5">13 / 14</text>
+<path class="s2" d="M190.0,98.0 H585.3 Q589.3,98.0 589.3,102.0 V112.0 Q589.3,116.0 585.3,116.0 H190.0 Z"><title>Hosts found (phase 1) · Elastic: 13 / 14</title></path>
+<text class="t1" x="595.3" y="111.0" font-size="11.5">13 / 14</text>
+<text class="t1" x="178" y="161.5" font-size="12.5" text-anchor="end">Subnets found (phase 2)</text>
+<path class="s1" d="M190.0,138.0 H401.0 Q405.0,138.0 405.0,142.0 V152.0 Q405.0,156.0 401.0,156.0 H190.0 Z"><title>Subnets found (phase 2) · Splunk: 1 / 2</title></path>
+<text class="t1" x="411.0" y="151.0" font-size="11.5">1 / 2</text>
+<path class="s2" d="M190.0,158.0 H401.0 Q405.0,158.0 405.0,162.0 V172.0 Q405.0,176.0 401.0,176.0 H190.0 Z"><title>Subnets found (phase 2) · Elastic: 1 / 2</title></path>
+<text class="t1" x="411.0" y="171.0" font-size="11.5">1 / 2</text>
+<text class="t1" x="178" y="221.5" font-size="12.5" text-anchor="end">Servers detected (phase 3)</text>
+<path class="s1" d="M190.0,198.0 H401.0 Q405.0,198.0 405.0,202.0 V212.0 Q405.0,216.0 401.0,216.0 H190.0 Z"><title>Servers detected (phase 3) · Splunk: 2 / 4</title></path>
+<text class="t1" x="411.0" y="211.0" font-size="11.5">2 / 4</text>
+<path class="s2" d="M190.0,218.0 H401.0 Q405.0,218.0 405.0,222.0 V232.0 Q405.0,236.0 401.0,236.0 H190.0 Z"><title>Servers detected (phase 3) · Elastic: 2 / 4</title></path>
+<text class="t1" x="411.0" y="231.0" font-size="11.5">2 / 4</text>
+<text class="t1" x="178" y="281.5" font-size="12.5" text-anchor="end">Correct role, of detected</text>
+<path class="s1" d="M190.0,258.0 H401.0 Q405.0,258.0 405.0,262.0 V272.0 Q405.0,276.0 401.0,276.0 H190.0 Z"><title>Correct role, of detected · Splunk: 1 / 2</title></path>
+<text class="t1" x="411.0" y="271.0" font-size="11.5">1 / 2</text>
+<path class="s2" d="M190.0,278.0 H401.0 Q405.0,278.0 405.0,282.0 V292.0 Q405.0,296.0 401.0,296.0 H190.0 Z"><title>Correct role, of detected · Elastic: 1 / 2</title></path>
+<text class="t1" x="411.0" y="291.0" font-size="11.5">1 / 2</text>
+</svg>
