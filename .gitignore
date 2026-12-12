@@ -1,0 +1,31 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Raw data — never in the repo (size + privacy)
+*.pcap
+*.pcapng
+*.pcap.gz
+data/raw/
+data/pcap/
+zeek/logs/
+*.log
+
+# Exports / generated
+analysis/results/*.json
+analysis/results/*.csv
+!analysis/results/.gitkeep
+analysis/*.html
+lib/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

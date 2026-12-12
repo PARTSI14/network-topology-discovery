@@ -1,0 +1,19 @@
+// Phase 1 — Host discovery
+// Every IP seen in conn.log, as originator and/or responder, with activity counts.
+// Equivalent: splunk/searches/01_host_discovery.spl
+// Same trick as the SPL: put both endpoints in one multi-value field, expand it,
+// then recover the direction by comparing the expanded value with source.ip.
+FROM logs-zeek.connection-*
+| EVAL ip = MV_APPEND(source.ip, destination.ip)
+| MV_EXPAND ip
+| EVAL dir  = CASE(ip == source.ip, "orig", "resp"),
+       peer = CASE(ip == source.ip, destination.ip, source.ip)
+| STATS conns      = COUNT(*),
+        as_orig    = COUNT(CASE(dir == "orig", 1, null)),
+        as_resp    = COUNT(CASE(dir == "resp", 1, null)),
+        peers      = COUNT_DISTINCT(peer),
+        first_seen = MIN(@timestamp),
+        last_seen  = MAX(@timestamp)
+    BY ip
+| EVAL internal = CASE(CIDR_MATCH(ip, "192.168.10.0/24", "172.16.0.0/16"), "yes", "no")
+| SORT conns DESC

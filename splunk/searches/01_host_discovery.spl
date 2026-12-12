@@ -1,0 +1,16 @@
+``` Phase 1 — Host discovery
+    Every IP seen in conn.log, as originator and/or responder, with activity counts.
+    Equivalent: elastic/esql/01_host_discovery.esql ```
+index=zeek sourcetype="bro:conn:json"
+| eval pair = mvappend("orig|" . 'id.orig_h', "resp|" . 'id.resp_h')
+| mvexpand pair
+| eval dir = mvindex(split(pair, "|"), 0), ip = mvindex(split(pair, "|"), 1)
+| stats count AS conns
+        count(eval(dir="orig")) AS as_orig
+        count(eval(dir="resp")) AS as_resp
+        dc(eval(if(dir="orig", 'id.resp_h', 'id.orig_h'))) AS peers
+        min(_time) AS first_seen max(_time) AS last_seen
+    BY ip
+| eval internal = if(cidrmatch("192.168.10.0/24", ip) OR cidrmatch("172.16.0.0/16", ip), "yes", "no")
+| convert ctime(first_seen) ctime(last_seen)
+| sort - conns

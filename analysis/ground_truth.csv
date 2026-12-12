@@ -1,0 +1,15 @@
+ip,hostname,os,role,zone
+192.168.10.3,DC,Windows Server 2016,dc_dns,internal_servers
+192.168.10.50,WebServer,Ubuntu 16,web_server,internal_servers
+192.168.10.51,UbuntuServer,Ubuntu 12,server,internal_servers
+192.168.10.19,Ubuntu14-32,Ubuntu 14.4 32B,workstation,internal_clients
+192.168.10.17,Ubuntu14-64,Ubuntu 14.4 64B,workstation,internal_clients
+192.168.10.16,Ubuntu16-32,Ubuntu 16.4 32B,workstation,internal_clients
+192.168.10.12,Ubuntu16-64,Ubuntu 16.4 64B,workstation,internal_clients
+192.168.10.9,Win7Pro,Windows 7 Pro 64B,workstation,internal_clients
+192.168.10.5,Win81,Windows 8.1 64B,workstation,internal_clients
+192.168.10.8,WinVista,Windows Vista 64B,workstation,internal_clients
+192.168.10.14,Win10-32,Windows 10 Pro 32B,workstation,internal_clients
+192.168.10.15,Win10-64,Windows 10 64B,workstation,internal_clients
+192.168.10.25,MAC,macOS,workstation,internal_clients
+172.16.0.1,Firewall-inside,Fortinet,firewall,edge

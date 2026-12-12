@@ -1,0 +1,9 @@
+// Phase 0 — Data inventory
+// What Zeek data is in Elasticsearch, how much, and over which time range.
+// Compare "events" with zeek/logs/expected_counts.csv and with 00_data_inventory.spl.
+// Index pattern: logs-zeek.* (Zeek integration). If you used Filebeat, change to filebeat-*.
+FROM logs-zeek.*
+| STATS events = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp)
+    BY event.dataset
+| EVAL duration_min = ROUND(DATE_DIFF("second", first_seen, last_seen) / 60.0, 1)
+| SORT events DESC

@@ -1,0 +1,96 @@
+# Network Topology Discovery lab: Splunk vs Elastic on the same Zeek logs.
+# Total budget ~8 GB RAM for Docker Desktop (Splunk ~3 GB, ES 3 GB, Kibana ~1.5 GB).
+# Usage:  cp .env.example .env  (edit passwords)  ->  docker compose up -d
+
+name: ntd
+
+services:
+  # ---------------------------------------------------------------- Splunk
+  splunk:
+    image: splunk/splunk:${SPLUNK_VERSION:-latest}
+    container_name: ntd-splunk
+    environment:
+      SPLUNK_START_ARGS: "--accept-license"
+      SPLUNK_GENERAL_TERMS: "--accept-sgt-current-at-splunk-com"   # required from Splunk 10.x
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:?set SPLUNK_PASSWORD in .env}
+      SPLUNK_LICENSE_URI: "Free"                                    # 500 MB/day
+    ports:
+      - "127.0.0.1:8000:8000"   # Web UI
+      - "127.0.0.1:8089:8089"   # REST API (export_results.py)
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+      - ./zeek/logs:/data/zeek:ro            # Zeek JSON logs for monitor/upload
+      - ./splunk/lookups:/data/lookups:ro
+    mem_limit: 3g
+    restart: unless-stopped
+
+  # --------------------------------------------------------- Elasticsearch
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION:?set STACK_VERSION in .env}
+    container_name: ntd-es
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?set ELASTIC_PASSWORD in .env}
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false      # localhost-only lab, no TLS
+      - xpack.security.transport.ssl.enabled=false
+      - xpack.license.self_generated.type=basic
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:$${ELASTIC_PASSWORD} http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 60
+    restart: unless-stopped
+
+  # One-shot: sets the kibana_system password, then exits.
+  es-setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    container_name: ntd-es-setup
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    environment:
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      KIBANA_PASSWORD: ${KIBANA_PASSWORD:?set KIBANA_PASSWORD in .env}
+    command: >
+      bash -c '
+        until curl -s -X POST -u "elastic:$${ELASTIC_PASSWORD}"
+          -H "Content-Type: application/json"
+          http://elasticsearch:9200/_security/user/kibana_system/_password
+          -d "{\"password\":\"$${KIBANA_PASSWORD}\"}" | grep -q "^{}";
+        do echo "waiting for elasticsearch..."; sleep 5; done;
+        echo "kibana_system password set"'
+    restart: "no"
+
+  # ----------------------------------------------------------------- Kibana
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
+    container_name: ntd-kibana
+    depends_on:
+      es-setup: { condition: service_completed_successfully }
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_PASSWORD}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY:?set KIBANA_ENCRYPTION_KEY in .env}
+      XPACK_SECURITY_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY}
+    ports:
+      - "127.0.0.1:5601:5601"
+    volumes:
+      - ./zeek/logs:/data/zeek:ro
+    mem_limit: 1536m
+    restart: unless-stopped
+
+volumes:
+  splunk-etc:
+  splunk-var:
+  es-data:

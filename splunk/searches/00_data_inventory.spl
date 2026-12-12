@@ -1,0 +1,8 @@
+``` Phase 0 — Data inventory
+    What Zeek data is in Splunk, how much, and over which time range.
+    Compare "events" with zeek/logs/expected_counts.csv and with 00_data_inventory.esql. ```
+| tstats count AS events min(_time) AS first_seen max(_time) AS last_seen
+    WHERE index=zeek BY sourcetype
+| eval duration_min = round((last_seen - first_seen) / 60, 1)
+| convert ctime(first_seen) ctime(last_seen)
+| sort - events
